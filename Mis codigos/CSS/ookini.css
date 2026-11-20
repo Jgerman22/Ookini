@@ -1,0 +1,57 @@
+/* Estilos para la página de Ookini */
+/*Cada parte cumple un rol específico:
+
+/*link es la etiqueta que conecta tu HTML con recursos externos.
+rel="stylesheet" le dice al navegador qué tipo de recurso es.
+href="styles.css" le dice dónde encontrarlo.*/
+
+/*Hay tres formas de elegir colores en CSS: por nombre, por código hexadecimal y por código RGB. En este caso, se utiliza el código hexadecimal para definir el color de fondo y el color del texto.*/
+ 
+
+/*En HTML, el espacio visual se controla principalmente con CSS:
+- margin: espacio fuera de un elemento.
+- padding: espacio dentro de un elemento.
+- <br>: salto de línea.
+- &nbsp;: espacio que no se divide al final de una línea.
+- <hr>: separador horizontal entre secciones.
+- <div> y <p>: elementos de bloque que normalmente generan separación vertical.*/
+
+.portada {
+    margin-top: 80px;
+    padding: 50px;
+    
+}
+
+.portada img {
+    border: 20px double #00895b;
+    border-radius: 100px;
+}
+
+#contador-tazas {
+    font-size: 1.5rem;
+    font-weight: bolder;
+    color:rgb(20, 72, 20)
+}
+
+#boton-reservar {
+    display:  inline-flexbox;
+    margin-top: 1rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 10px;
+    
+    color: rgb(92, 129, 23);
+    background-color: rgb(216, 207, 173);
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif ;
+}
+h3 {
+    font-style: italic;
+    display: flex;
+    color: rgb(0, 137, 91);
+    font-family: 'Times New Roman', Times, serif;
+    margin-bottom: 10px;
+}
+
+html { 
+    background-color: rgb(216, 207, 173);
+}
+    

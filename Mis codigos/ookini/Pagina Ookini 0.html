@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Okini | Café del barrio </title>
+    <!-- CSS de Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#FAF6F0',
+                            100: '#F4ECE1',
+                            200: '#E7D5C0',
+                            300: '#D6B898',
+                            400: '#C49770',
+                            500: '#B07D4F',
+                            600: '#92613B',
+                            700: '#754A2E',
+                            800: '#5A3723',
+                            900: '#3D2215',
+                            950: '#23120A',
+                        },
+                        sand: {
+                            50: '#FDFBF7',
+                            100: '#F9F6EE',
+                            200: '#F1EBDC',
+                            800: '#2A2621',
+                            900: '#1C1916',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Iconos de FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-sand-50 dark:bg-sand-900 text-sand-800 dark:text-sand-100 font-sans transition-colors duration-300">
+
+    <!-- Encabezado / Navegación -->
+    <header id="header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-sand-50/80 dark:bg-sand-900/80 backdrop-blur-md border-b border-brand-200/30 dark:border-sand-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logotipo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <span class="font-serif text-3xl font-bold tracking-tight text-brand-900 dark:text-brand-100 group-hover:text-brand-600 transition-colors">
+                        Okini<span class="text-brand-500">.</span>
+                    </span>
+                    <span class="hidden sm:inline-block text-xs uppercase tracking-widest font-semibold px-2 py-0.5 rounded bg-brand-100 text-brand-800 dark:bg-brand-950 dark:text-brand-300 border border-brand-300/40">
+                        Café de Especialidad
+                    </span>
+                </a>
+
+                <!-- Navegación de escritorio -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#experiencia" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Experiencia</a>
+                    <a href="#granos" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Granos</a>
+                    <a href="#menu" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Menú</a>
+                    <a href="#brew-calc" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors flex items-center gap-1.5 text-brand-600 dark:text-brand-400 font-semibold">
+                        <i class="fa-solid fa-flask text-xs"></i> Relación de Extracción
+                    </a>
+                    <a href="#ubicacion" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Visítanos</a>
+                </nav>
+
+                <!-- Controles de acción -->
+                <div class="flex items-center space-x-4">
+                    <!-- Botón para abrir el carrito -->
+                    <button id="cartToggle" class="relative p-2.5 rounded-full hover:bg-brand-100 dark:hover:bg-sand-800 transition-colors text-sand-800 dark:text-sand-100">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                        <span id="cartBadge" class="hidden absolute -top-1 -right-1 bg-brand-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-sand-50 dark:border-sand-900">0</span>
+                    </button>
+
+                    <!-- Interruptor de modo oscuro -->
+                    <button id="themeToggle" class="p-2.5 rounded-full hover:bg-brand-100 dark:hover:bg-sand-800 transition-colors text-sand-800 dark:text-sand-100" title="Cambiar tema">
+                        <i class="fa-solid fa-moon text-lg dark:hidden"></i>
+                        <i class="fa-solid fa-sun text-lg hidden dark:block text-amber-400"></i>
+                    </button>
+
+                    <!-- Botón de pedido para retirar -->
+                    <a href="#orderModal" onclick="openOrderModal()" class="hidden sm:inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-medium px-5 py-2.5 rounded-full shadow-md shadow-brand-600/20 hover:shadow-lg transition-all transform hover:-translate-y-0.5 text-sm">
+                        <i class="fa-solid fa-mug-hot"></i>
+                        <span>Pedir en Barra</span>
+                    </a>
+
+                    <!-- Botón de menú móvil -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2 text-sand-800 dark:text-sand-100 hover:text-brand-600 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú desplegable móvil -->
+        <div id="mobileMenu" class="hidden md:hidden bg-sand-50 dark:bg-sand-900 border-b border-brand-200/50 dark:border-sand-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#experiencia" class="block py-2 text-base font-medium text-sand-800 dark:text-sand-200 hover:text-brand-600">Experiencia</a>
+            <a href="#granos" class="block py-2 text-base font-medium text-sand-800 dark:text-sand-200 hover:text-brand-600">Nuestros Granos</a>
+            <a href="#menu" class="block py-2 text-base font-medium text-sand-800 dark:text-sand-200 hover:text-brand-600">Menú</a>
+            <a href="#brew-calc" class="block py-2 text-base font-medium text-brand-600 dark:text-brand-400">Calculadora de Extracción</a>
+            <a href="#ubicacion" class="block py-2 text-base font-medium text-sand-800 dark:text-sand-200 hover:text-brand-600">Ubicación y Horarios</a>
+            <div class="pt-2">
+                <button onclick="openOrderModal()" class="w-full bg-brand-600 text-white font-medium py-3 rounded-xl flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-mug-hot"></i>
+                    <span>Pedir para Llevar / En Barra</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección principal -->
+    <section class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+        <!-- Luz ambiental decorativa -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-brand-300/20 dark:bg-brand-900/20 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Texto principal -->
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100 dark:bg-sand-800 text-brand-800 dark:text-brand-200 border border-brand-200 dark:border-sand-700 text-xs font-semibold uppercase tracking-wider">
+                        <i class="fa-solid fa-certificate text-brand-500"></i>
+                        <span>Micro-lotes Recién Tostados</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] text-brand-950 dark:text-sand-50">
+                        Cada grano <br class="hidden sm:inline"/>
+                        cuenta una <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-brand-400 italic">historia única.</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-sand-800/80 dark:text-sand-200/80 max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed">
+                        En <strong>Okini</strong> exploramos perfiles sensoriales extraordinarios. Tostado artesanal en pequeños lotes, trazabilidad ética desde el origen y la precisión barista que tu café merece.
+                    </p>
+
+                    <!-- Acciones principales -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-4 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-full shadow-lg shadow-brand-600/25 hover:shadow-xl transition-all transform hover:-translate-y-0.5 text-center flex items-center justify-center gap-3">
+                            <span>Explorar Menú</span>
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </a>
+                        <a href="#granos" class="w-full sm:w-auto px-8 py-4 bg-transparent hover:bg-brand-100/50 dark:hover:bg-sand-800 text-sand-800 dark:text-sand-100 font-medium rounded-full border border-sand-300 dark:border-sand-700 transition-colors text-center flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-seedling text-brand-500"></i>
+                            <span>Orígenes Disponibles</span>
+                        </a>
+                    </div>
+
+                    <!-- Datos de confianza -->
+                    <div class="pt-8 grid grid-cols-3 gap-6 border-t border-brand-200/50 dark:border-sand-800 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <div class="font-serif text-3xl font-bold text-brand-700 dark:text-brand-300">88+</div>
+                            <div class="text-xs text-sand-800/70 dark:text-sand-300/70 font-medium mt-1">Puntuación SCA</div>
+                        </div>
+                        <div>
+                            <div class="font-serif text-3xl font-bold text-brand-700 dark:text-brand-300">100%</div>
+                            <div class="text-xs text-sand-800/70 dark:text-sand-300/70 font-medium mt-1">Comercio Directo</div>
+                        </div>
+                        <div>
+                            <div class="font-serif text-3xl font-bold text-brand-700 dark:text-brand-300">7</div>
+                            <div class="text-xs text-sand-800/70 dark:text-sand-300/70 font-medium mt-1">Métodos Barista</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Imagen principal interactiva -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Contenedor principal de la imagen -->
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-sand-800 aspect-[4/5] group">
+                            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80" alt="Espresso artesanal de Okini" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                            
+                            <!-- Insignia flotante -->
+                            <div class="absolute bottom-6 left-6 right-6 bg-white/90 dark:bg-sand-900/90 backdrop-blur-md p-4 rounded-2xl border border-white/20 dark:border-sand-700/50 shadow-lg">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">Cosecha de la semana</p>
+                                        <p class="font-serif font-bold text-base text-sand-900 dark:text-sand-50">Etiopía Yirgacheffe</p>
+                                        <p class="text-xs text-sand-800/70 dark:text-sand-300/70">Notas: Jazmín, Bergamota, Durazno</p>
+                                    </div>
+                                    <span class="w-10 h-10 rounded-full bg-brand-500 text-white flex items-center justify-center font-bold text-sm shadow-md">
+                                        V60
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Elementos flotantes secundarios -->
+                        <div class="absolute -top-6 -right-6 bg-brand-600 text-white p-4 rounded-2xl shadow-xl hidden sm:flex items-center gap-3 animate-bounce-slow">
+                            <i class="fa-solid fa-fire-flame-curved text-xl text-amber-300"></i>
+                            <div class="text-xs">
+                                <p class="font-bold">Tostado Semanal</p>
+                                <p class="opacity-90">Lunes y Jueves</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de experiencia y valores -->
+    <section id="experiencia" class="py-20 bg-brand-100/40 dark:bg-sand-950/40 border-y border-brand-200/40 dark:border-sand-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Filosofía Okini</h2>
+                <h3 class="font-serif text-3xl sm:text-5xl font-bold text-brand-950 dark:text-sand-50">Más que café, una pausa consciente.</h3>
+                <p class="text-sand-800/70 dark:text-sand-300/70 text-base sm:text-lg">Honramos cada etapa de la cadena de valor para entregar la expresión más pura y auténtica del terruño.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Tarjeta 1 -->
+                <div class="bg-sand-50 dark:bg-sand-800 p-8 rounded-3xl border border-brand-200/50 dark:border-sand-700/50 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <h4 class="font-serif text-xl font-bold text-brand-950 dark:text-sand-50 mb-3">Trazabilidad Directa</h4>
+                    <p class="text-sm text-sand-800/70 dark:text-sand-300/70 leading-relaxed">
+                        Trabajamos codo a codo con caficultores en fincas de alta montaña. Garantizamos precios justos que promueven el desarrollo rural y prácticas agrícolas sostenibles.
+                    </p>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="bg-sand-50 dark:bg-sand-800 p-8 rounded-3xl border border-brand-200/50 dark:border-sand-700/50 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-temperature-arrow-up"></i>
+                    </div>
+                    <h4 class="font-serif text-xl font-bold text-brand-950 dark:text-sand-50 mb-3">Tostado de Perfil Único</h4>
+                    <p class="text-sm text-sand-800/70 dark:text-sand-300/70 leading-relaxed">
+                        Desarrollamos una curva de tueste específica para cada variedad. Resaltamos los azúcares naturales y acidez brillante sin opacarlos con amargor indeseado.
+                    </p>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="bg-sand-50 dark:bg-sand-800 p-8 rounded-3xl border border-brand-200/50 dark:border-sand-700/50 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <h4 class="font-serif text-xl font-bold text-brand-950 dark:text-sand-50 mb-3">Extracción Barista</h4>
+                    <p class="text-sm text-sand-800/70 dark:text-sand-300/70 leading-relaxed">
+                        Controlamos minuciosamente el agua, molienda, gramaje y temperatura. Cada taza se sirve en su punto óptimo de sabor y temperatura.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Selector interactivo de granos de origen -->
+    <section id="granos" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400 mb-2">Micro-lotes Activos</h2>
+                    <h3 class="font-serif text-3xl sm:text-4xl font-bold text-brand-950 dark:text-sand-50">Nuestra Carta de Orígenes</h3>
+                </div>
+                <p class="text-sm text-sand-800/70 dark:text-sand-300/70 max-w-md">
+                    Disponibles para disfrutar en barra o llevar en grano entero/molido a casa en empaques biodegradables.
+                </p>
+            </div>
+
+            <!-- Cuadrícula de tarjetas de granos -->
+            <div class="grid md:grid-cols-3 gap-8" id="beansGrid">
+                <!-- Inserción dinámica mediante JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección interactiva del menú -->
+    <section id="menu" class="py-20 bg-brand-100/30 dark:bg-sand-950/60 border-t border-brand-200/40 dark:border-sand-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Menú Okini</h2>
+                <h3 class="font-serif text-3xl sm:text-4xl font-bold text-brand-950 dark:text-sand-50">Sabores Creados con Intención</h3>
+                <p class="text-sm text-sand-800/70 dark:text-sand-300/70">Selecciona una categoría para explorar nuestras bebidas espresso, filtrados y acompañamientos artesanales.</p>
+            </div>
+
+            <!-- Pestañas de categorías del menú -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-12" id="menuTabs">
+                <button onclick="filterMenu('todos')" class="menu-tab active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-brand-600 text-white shadow-md">
+                    Todos
+                </button>
+                <button onclick="filterMenu('espresso')" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-sand-50 dark:bg-sand-800 text-sand-800 dark:text-sand-200 border border-brand-200 dark:border-sand-700 hover:border-brand-500">
+                    <i class="fa-solid fa-mug-saucer mr-1"></i> Barra de Espresso
+                </button>
+                <button onclick="filterMenu('filtrados')" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-sand-50 dark:bg-sand-800 text-sand-800 dark:text-sand-200 border border-brand-200 dark:border-sand-700 hover:border-brand-500">
+                    <i class="fa-solid fa-filter mr-1"></i> Filtrados y Métodos Lentos
+                </button>
+                <button onclick="filterMenu('frios')" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-sand-50 dark:bg-sand-800 text-sand-800 dark:text-sand-200 border border-brand-200 dark:border-sand-700 hover:border-brand-500">
+                    <i class="fa-solid fa-snowflake mr-1"></i> Fríos & Especiales
+                </button>
+                <button onclick="filterMenu('panaderia')" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-sand-50 dark:bg-sand-800 text-sand-800 dark:text-sand-200 border border-brand-200 dark:border-sand-700 hover:border-brand-500">
+                    <i class="fa-solid fa-bread-slice mr-1"></i> Masa Madre & Dulce
+                </button>
+            </div>
+
+            <!-- Contenedor de la cuadrícula del menú -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="menuContainer">
+                <!-- Javascript will render items -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculadora de extracción (herramienta interactiva) -->
+    <section id="brew-calc" class="py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-brand-900 to-brand-950 text-white rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden border border-brand-800">
+                <!-- Gráfico de fondo -->
+                <div class="absolute -right-16 -bottom-16 w-64 h-64 bg-brand-600/20 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="grid md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-5 space-y-4">
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-300">Herramienta Barista</span>
+                        <h3 class="font-serif text-3xl font-bold">Calculadora de Extracción</h3>
+                        <p class="text-brand-100/80 text-sm font-light leading-relaxed">
+                            Prepara el café perfecto en casa. Ajusta la cantidad de tazas o gramos de café y calcularemos el agua exacta y el tiempo sugerido para tu método preferido.
+                        </p>
+
+                        <!-- Selección del método -->
+                        <div class="space-y-2 pt-2">
+                            <label class="text-xs text-brand-200 uppercase font-semibold">Selecciona Método</label>
+                            <select id="brewMethod" onchange="calculateBrew()" class="w-full bg-brand-900/90 text-white border border-brand-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-400 text-sm">
+                                <option value="v60">V60 Vertido (1:15)</option>
+                                <option value="chemex">Chemex (1:16)</option>
+                                <option value="frenchpress">Prensa Francesa (1:14)</option>
+                                <option value="aeropress">Aeropress (1:12)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-7 bg-brand-900/60 backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-brand-700/50 space-y-6">
+                        <!-- Control de rango -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-brand-200">Café molido (gramos):</span>
+                                <span id="coffeeGramsLabel" class="font-bold text-brand-300 text-base">18g</span>
+                            </div>
+                            <input type="range" id="coffeeGrams" min="10" max="60" value="18" step="1" oninput="calculateBrew()" class="w-full accent-brand-400 cursor-pointer">
+                        </div>
+
+                        <!-- Panel de resultados -->
+                        <div class="grid grid-cols-2 gap-4 pt-2">
+                            <div class="bg-brand-950/60 p-4 rounded-xl border border-brand-800 text-center">
+                                <span class="text-xs text-brand-300 block mb-1">Agua requerida</span>
+                                <span id="waterMl" class="font-serif text-3xl font-bold text-white">270</span>
+                                <span class="text-xs text-brand-300"> ml</span>
+                            </div>
+                            <div class="bg-brand-950/60 p-4 rounded-xl border border-brand-800 text-center">
+                                <span class="text-xs text-brand-300 block mb-1">Tiempo de vertido</span>
+                                <span id="brewTime" class="font-serif text-3xl font-bold text-white">2:30</span>
+                                <span class="text-xs text-brand-300"> min</span>
+                            </div>
+                        </div>
+
+                        <div id="brewTips" class="text-xs text-brand-200/80 bg-brand-950/30 p-3 rounded-lg border border-brand-800/40 flex items-start gap-2">
+                            <i class="fa-solid fa-lightbulb text-amber-400 mt-0.5"></i>
+                            <span>Consejo: Molienda media-fina (similar a la sal de mesa). Realiza una preinfusión con 50 ml durante 30 segundos.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de ubicación, horarios y mapa -->
+    <section id="ubicacion" class="py-20 bg-brand-100/20 dark:bg-sand-950/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Tu Refugio Urbano</span>
+                        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-brand-950 dark:text-sand-50 mt-1">Visítanos en Barra</h3>
+                    </div>
+
+                    <p class="text-sand-800/80 dark:text-sand-300/80 text-sm leading-relaxed">
+                        Un espacio pensado para conectar, trabajar o simplemente saborear el presente con buena música de fondo y aroma a café recién molido.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <!-- Tarjeta de información 1 -->
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-sand-50 dark:bg-sand-800 border border-brand-200/50 dark:border-sand-700">
+                            <div class="w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-brand-950 dark:text-sand-50">Dirección</h4>
+                                <p class="text-xs text-sand-800/70 dark:text-sand-300/70 mt-0.5">Av. Providencia 1420, Barrio Italia / Zona Cafetera</p>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta de información 2 -->
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-sand-50 dark:bg-sand-800 border border-brand-200/50 dark:border-sand-700">
+                            <div class="w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-brand-950 dark:text-sand-50">Horarios de Atención</h4>
+                                <p class="text-xs text-sand-800/70 dark:text-sand-300/70 mt-0.5">Lun a Vie: 07:30 - 20:00 hrs</p>
+                                <p class="text-xs text-sand-800/70 dark:text-sand-300/70">Sáb y Dom: 08:30 - 21:00 hrs</p>
+                            </div>
+                        </div>
+
+                        <!-- Tarjeta de información 3 -->
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-sand-50 dark:bg-sand-800 border border-brand-200/50 dark:border-sand-700">
+                            <div class="w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-wifi"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-brand-950 dark:text-sand-50">Comodidades</h4>
+                                <p class="text-xs text-sand-800/70 dark:text-sand-300/70 mt-0.5">Wi-Fi Alta Velocidad · Enchufes en mesa · Terraza Pet Friendly</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mapa ilustrado / Tarjeta visual -->
+                <div class="lg:col-span-7">
+                    <div class="relative rounded-3xl overflow-hidden border border-brand-200 dark:border-sand-700 shadow-xl bg-sand-200 dark:bg-sand-800 h-[400px] flex items-center justify-center">
+                        <!-- Gráfico estilizado del mapa -->
+                        <img src="https://images.unsplash.com/photo-1524350876685-274059332603?auto=format&fit=crop&w=1200&q=80" alt="Interior Okini Café" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-brand-950/40 backdrop-blur-[2px]"></div>
+
+                        <div class="relative z-10 text-center p-6 bg-sand-50/90 dark:bg-sand-900/90 rounded-2xl border border-white/40 shadow-2xl max-w-sm">
+                            <i class="fa-solid fa-store text-3xl text-brand-600 mb-3"></i>
+                            <h4 class="font-serif font-bold text-lg text-brand-950 dark:text-sand-50">Barra Principal Okini</h4>
+                            <p class="text-xs text-sand-800/70 dark:text-sand-300/70 mt-1 mb-4">Ambiente climatizado, terraza exterior y estacionamiento de bicicletas.</p>
+                            <a href="https://maps.google.com" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold bg-brand-600 text-white px-4 py-2.5 rounded-full hover:bg-brand-700 transition-colors">
+                                <i class="fa-solid fa-diamond-turn-right"></i>
+                                <span>Abrir en Google Maps</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="bg-brand-950 text-sand-300 pt-16 pb-12 border-t border-brand-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-10 pb-12 border-b border-brand-900">
+                <!-- Información de la marca -->
+                <div class="space-y-4 md:col-span-1">
+                    <span class="font-serif text-3xl font-bold tracking-tight text-white">
+                        Okini<span class="text-brand-500">.</span>
+                    </span>
+                    <p class="text-xs text-sand-400 leading-relaxed">
+                        Café de especialidad enfocado en la trazabilidad, tostado artesanal y la máxima expresión sensorial de cada origen.
+                    </p>
+                    <div class="flex items-center space-x-3 text-brand-400 pt-2">
+                        <a href="#" class="w-9 h-9 rounded-full bg-brand-900 hover:bg-brand-700 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-brand-900 hover:bg-brand-700 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-brand-900 hover:bg-brand-700 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Enlaces de navegación -->
+                <div>
+                    <h5 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Navegación</h5>
+                    <ul class="space-y-2 text-xs text-sand-400">
+                        <li><a href="#experiencia" class="hover:text-white transition-colors">Filosofía</a></li>
+                        <li><a href="#granos" class="hover:text-white transition-colors">Nuestros Granos</a></li>
+                        <li><a href="#menu" class="hover:text-white transition-colors">Menú Completo</a></li>
+                        <li><a href="#brew-calc" class="hover:text-white transition-colors">Calculadora Barista</a></li>
+                    </ul>
+                </div>
+
+                <!-- Información de suscripción -->
+                <div>
+                    <h5 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Suscripción en Grano</h5>
+                    <p class="text-xs text-sand-400 mb-3">Recibe café recién tostado en la puerta de tu casa cada mes.</p>
+                    <form onsubmit="event.preventDefault(); alert('¡Gracias por suscribirte a Okini Club!');" class="space-y-2">
+                        <input type="email" placeholder="Tu correo electrónico" required class="w-full text-xs bg-brand-900 border border-brand-800 text-white px-3 py-2 rounded-lg focus:outline-none focus:border-brand-500">
+                        <button type="submit" class="w-full text-xs font-bold bg-brand-600 hover:bg-brand-700 text-white py-2 rounded-lg transition-colors">Unirme al Club</button>
+                    </form>
+                </div>
+
+                <!-- Información de contacto -->
+                <div>
+                    <h5 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Contacto Directo</h5>
+                    <ul class="space-y-2 text-xs text-sand-400">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-brand-500"></i> hola@okinicafe.com</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-brand-500"></i> +56 9 1234 5678</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-brand-500"></i> Barrio Italia, Santiago</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-sand-500 gap-4">
+                <p>&copy; 2026 Okini Café de Especialidad. Todos los derechos reservados.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-sand-300">Privacidad</a>
+                    <a href="#" class="hover:text-sand-300">Términos</a>
+                    <a href="#" class="hover:text-sand-300">Envíos</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Panel lateral del carrito -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+        <!-- Fondo oscuro -->
+        <div id="cartBackdrop" onclick="closeCart()" class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity"></div>
+        
+        <!-- Panel lateral -->
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-sand-50 dark:bg-sand-900 shadow-2xl border-l border-brand-200 dark:border-sand-800 pointer-events-auto flex flex-col transform translate-x-full transition-transform duration-300" id="cartPanel">
+            <div class="p-6 border-b border-brand-200/50 dark:border-sand-800 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping text-brand-600 dark:text-brand-400"></i>
+                    <h3 class="font-serif font-bold text-lg text-brand-950 dark:text-sand-50">Tu Pedido</h3>
+                </div>
+                <button onclick="closeCart()" class="p-2 text-sand-500 hover:text-sand-800 dark:hover:text-sand-100">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Lista de productos -->
+            <div id="cartItemsList" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Productos del carrito generados por JavaScript -->
+            </div>
+
+            <!-- Pie del carrito -->
+            <div class="p-6 border-t border-brand-200/50 dark:border-sand-800 bg-brand-100/30 dark:bg-sand-950/40 space-y-4">
+                <div class="flex justify-between text-base font-bold text-brand-950 dark:text-sand-50">
+                    <span>Total Estimado:</span>
+                    <span id="cartTotal">$0</span>
+                </div>
+                <button onclick="checkoutCart()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 rounded-xl transition-all shadow-md flex items-center justify-center gap-2">
+                    <span>Confirmar Pedido</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ventana rápida de pedido y retiro -->
+    <div id="orderModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-sand-50 dark:bg-sand-900 w-full max-w-lg rounded-3xl shadow-2xl border border-brand-200 dark:border-sand-800 overflow-hidden">
+            <div class="p-6 bg-brand-600 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-clock font-lg"></i>
+                    <h3 class="font-serif font-bold text-lg">Pedir en Barra / Retiro Express</h3>
+                </div>
+                <button onclick="closeOrderModal()" class="text-white/80 hover:text-white">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitPickupOrder(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-sand-700 dark:text-sand-300 mb-1">Tu Nombre</label>
+                    <input type="text" required placeholder="Ej. Camila Silva" class="w-full bg-white dark:bg-sand-800 border border-brand-200 dark:border-sand-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-sand-700 dark:text-sand-300 mb-1">Hora de Retiro Aproximada</label>
+                    <select class="w-full bg-white dark:bg-sand-800 border border-brand-200 dark:border-sand-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand-500">
+                        <option>En 15 minutos</option>
+                        <option>En 30 minutos</option>
+                        <option>En 45 minutos</option>
+                        <option>En 1 hora</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-sand-700 dark:text-sand-300 mb-1">Notas especiales o Alergias</label>
+                    <textarea placeholder="Ej. Leche de avena, doble shot de espresso..." class="w-full bg-white dark:bg-sand-800 border border-brand-200 dark:border-sand-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand-500 h-20 resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 rounded-xl transition-colors shadow-md">
+                    Enviar Orden a Barra
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contenedor de notificaciones -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-brand-900 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 border border-brand-700 text-sm">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toastMsg">Producto añadido a tu pedido</span>
+    </div>
+
+    <!-- Datos y lógica de JavaScript -->
+    <script>
+        // Lógica de tema claro/oscuro
+        const themeToggleBtn = document.getElementById('themeToggle');
+        themeToggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Interruptor del menú móvil
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Datos de los granos de especialidad
+        const coffeeBeans = [
+            {
+                id: 'b1',
+                name: 'Etiopía Yirgacheffe',
+                origin: 'Gedeo Zone, Etiopía (1,900m)',
+                process: 'Lavado',
+                notes: ['Jazmín', 'Bergamota', 'Durazno'],
+                sca: 88.5,
+                price: 14.50,
+                img: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'b2',
+                name: 'Colombia Geisha Finca El Paraíso',
+                origin: 'Cauca, Colombia (1,950m)',
+                process: 'Maceración Carbónica',
+                notes: ['Flor de Azahar', 'Cerezo', 'Miel'],
+                sca: 91.0,
+                price: 19.00,
+                img: 'https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'b3',
+                name: 'Guatemala Huehuetenango',
+                origin: 'Sierra de los Cuchumatanes (1,700m)',
+                process: 'Natural',
+                notes: ['Chocolate Negro', 'Almendra', 'Ciruela'],
+                sca: 87.0,
+                price: 12.80,
+                img: 'https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        // Datos de los productos del menú
+        const menuItems = [
+            { id: 'm1', cat: 'espresso', name: 'Café Blanco', desc: 'Doble shot de espresso con leche sedosa texturizada y fina microespuma.', price: 4.20, badge: 'Popular' },
+            { id: 'm2', cat: 'espresso', name: 'Espresso Doble', desc: 'Extracción 1:2 concentrada con notas intensas y cuerpo cremoso.', price: 3.20 },
+            { id: 'm3', cat: 'filtrados', name: 'V60 Vertido', desc: 'Método artesanal que resalta la claridad aromática del origen elegido.', price: 4.80, badge: 'Recomendado' },
+            { id: 'm4', cat: 'filtrados', name: 'Chemex Limpio', desc: 'Taza muy limpia, de cuerpo ligero y acidez brillante.', price: 5.20 },
+            { id: 'm5', cat: 'frios', name: 'Espresso Tónico Cítrico', desc: 'Shot de espresso sobre agua tónica natural y rodaja de pomelo.', price: 4.90, badge: 'Verano' },
+            { id: 'm6', cat: 'frios', name: 'Infusión Fría de 16 Horas', desc: 'Infusión en frío durante 16 horas. Suave, dulce y baja en acidez.', price: 4.50 },
+            { id: 'm7', cat: 'frios', name: 'Latte Helado de Matcha', desc: 'Matcha Uji de grado ceremonial con leche vegetal de almendra.', price: 5.40 },
+            { id: 'm8', cat: 'panaderia', name: 'Tostada de Masa Madre y Palta', desc: 'Pan artesanal de fermentación lenta, palta laminada, sésamo y aceite de oliva.', price: 6.50 },
+            { id: 'm9', cat: 'panaderia', name: 'Croissant Cardamomo', desc: 'Hojaldre mantequilla de alta calidad aromatizado con cardamomo molido.', price: 3.80 },
+        ];
+
+        // Gestión del estado
+        let cart = [];
+
+        // Renderizar la cuadrícula de granos
+        function renderBeans() {
+            const grid = document.getElementById('beansGrid');
+            grid.innerHTML = coffeeBeans.map(bean => `
+                <div class="bg-sand-50 dark:bg-sand-800 rounded-3xl overflow-hidden border border-brand-200/50 dark:border-sand-700 shadow-md flex flex-col justify-between group hover:shadow-xl transition-all">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="${bean.img}" alt="${bean.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 right-4 bg-brand-950/80 backdrop-blur-md text-amber-400 font-bold text-xs px-3 py-1 rounded-full border border-amber-400/30">
+                                SCA ${bean.sca} pts
+                            </span>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <p class="text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">${bean.process}</p>
+                            <h4 class="font-serif font-bold text-xl text-brand-950 dark:text-sand-50">${bean.name}</h4>
+                            <p class="text-xs text-sand-800/70 dark:text-sand-300/70"><i class="fa-solid fa-earth-americas mr-1"></i>${bean.origin}</p>
+                            
+                            <!-- Sensory Notes -->
+                            <div class="flex flex-wrap gap-1.5 pt-2">
+                                ${bean.notes.map(n => `<span class="text-[11px] bg-brand-100 dark:bg-sand-700 text-brand-900 dark:text-sand-200 px-2.5 py-1 rounded-md font-medium">${n}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 pt-0 flex items-center justify-between border-t border-brand-200/30 dark:border-sand-700/50 mt-4">
+                        <div>
+                            <span class="text-xs text-sand-500 block">Bolsa 250g</span>
+                            <span class="font-serif text-lg font-bold text-brand-900 dark:text-sand-100">$${bean.price.toFixed(2)}</span>
+                        </div>
+                        <button onclick="addToCart('${bean.id}', '${bean.name}', ${bean.price})" class="bg-brand-600 hover:bg-brand-700 text-white p-3 rounded-2xl transition-colors shadow-sm">
+                            <i class="fa-solid fa-plus text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Renderizar el contenedor del menú
+        function renderMenu(itemsToRender = menuItems) {
+            const container = document.getElementById('menuContainer');
+            container.innerHTML = itemsToRender.map(item => `
+                <div class="bg-sand-50 dark:bg-sand-800 p-6 rounded-2xl border border-brand-200/50 dark:border-sand-700/50 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h4 class="font-serif font-bold text-lg text-brand-950 dark:text-sand-50">${item.name}</h4>
+                            ${item.badge ? `<span class="bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border border-brand-300/50 shrink-0">${item.badge}</span>` : ''}
+                        </div>
+                        <p class="text-xs text-sand-800/70 dark:text-sand-300/70 leading-relaxed mb-4">${item.desc}</p>
+                    </div>
+                    
+                    <div class="flex items-center justify-between pt-3 border-t border-brand-200/30 dark:border-sand-700/40">
+                        <span class="font-serif font-bold text-base text-brand-900 dark:text-sand-100">$${item.price.toFixed(2)}</span>
+                        <button onclick="addToCart('${item.id}', '${item.name}', ${item.price})" class="text-xs font-semibold bg-brand-100 hover:bg-brand-600 dark:bg-sand-700 dark:hover:bg-brand-600 text-brand-900 hover:text-white dark:text-sand-100 px-3 py-2 rounded-xl transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus text-[10px]"></i>
+                            <span>Agregar</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filtrar las pestañas del menú
+        function filterMenu(category) {
+            const tabs = document.querySelectorAll('.menu-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-brand-600', 'text-white', 'shadow-md');
+                tab.classList.add('bg-sand-50', 'dark:bg-sand-800', 'text-sand-800', 'dark:text-sand-200');
+            });
+
+            event.currentTarget.classList.remove('bg-sand-50', 'dark:bg-sand-800', 'text-sand-800', 'dark:text-sand-200');
+            event.currentTarget.classList.add('bg-brand-600', 'text-white', 'shadow-md');
+
+            if (category === 'todos') {
+                renderMenu(menuItems);
+            } else {
+                const filtered = menuItems.filter(item => item.cat === category);
+                renderMenu(filtered);
+            }
+        }
+
+        // Lógica de la calculadora de extracción
+        function calculateBrew() {
+            const method = document.getElementById('brewMethod').value;
+            const grams = parseInt(document.getElementById('coffeeGrams').value);
+            document.getElementById('coffeeGramsLabel').innerText = `${grams}g`;
+
+            let ratio = 15;
+            let time = '2:30';
+            let tip = '';
+
+            switch(method) {
+                case 'v60':
+                    ratio = 15;
+                    time = '2:30 - 3:00';
+                    tip = 'Molienda media-fina. Realiza una preinfusión de 45 segundos con el doble de agua.';
+                    break;
+                case 'chemex':
+                    ratio = 16;
+                    time = '3:30 - 4:00';
+                    tip = 'Molienda media. Vierte en espiral continuo y lento evitando tocar los bordes.';
+                    break;
+                case 'frenchpress':
+                    ratio = 14;
+                    time = '4:00';
+                    tip = 'Molienda gruesa. Infusiona 4 minutos, rompe la costra superior y sirve suavemente.';
+                    break;
+                case 'aeropress':
+                    ratio = 12;
+                    time = '1:30';
+                    tip = 'Molienda fina. Método invertido para resaltar cuerpo y acidez intensa.';
+                    break;
+            }
+
+            const waterMl = grams * ratio;
+            document.getElementById('waterMl').innerText = waterMl;
+            document.getElementById('brewTime').innerText = time;
+            document.getElementById('brewTips').querySelector('span').innerText = `Consejo: ${tip}`;
+        }
+
+        // Lógica del panel lateral del carrito
+        function addToCart(id, name, price) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ id, name, price, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`Añadido: ${name}`);
+        }
+
+        function updateCartUI() {
+            const cartBadge = document.getElementById('cartBadge');
+            const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+            
+            if (totalQty > 0) {
+                cartBadge.innerText = totalQty;
+                cartBadge.classList.remove('hidden');
+            } else {
+                cartBadge.classList.add('hidden');
+            }
+
+            const cartItemsList = document.getElementById('cartItemsList');
+            if (cart.length === 0) {
+                cartItemsList.innerHTML = `
+                    <div class="text-center py-12 space-y-3">
+                        <i class="fa-solid fa-mug-hot text-4xl text-sand-300 dark:text-sand-700"></i>
+                        <p class="text-sm text-sand-500">Tu pedido está vacío por ahora.</p>
+                    </div>
+                `;
+            } else {
+                cartItemsList.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between p-3 bg-white dark:bg-sand-800 rounded-xl border border-brand-200/50 dark:border-sand-700">
+                        <div>
+                            <h5 class="font-bold text-sm text-brand-950 dark:text-sand-50">${item.name}</h5>
+                            <p class="text-xs text-brand-600 dark:text-brand-400 font-semibold">$${(item.price * item.qty).toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-brand-100 dark:bg-sand-700 text-brand-900 dark:text-sand-100 flex items-center justify-center text-xs font-bold">-</button>
+                            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                            <button onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-brand-100 dark:bg-sand-700 text-brand-900 dark:text-sand-100 flex items-center justify-center text-xs font-bold">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const total = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+            document.getElementById('cartTotal').innerText = `$${total.toFixed(2)}`;
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) {
+                    cart = cart.filter(i => i.id !== id);
+                }
+            }
+            updateCartUI();
+        }
+
+        // Controles para abrir y cerrar el carrito
+        const cartToggle = document.getElementById('cartToggle');
+        const cartDrawer = document.getElementById('cartDrawer');
+        const cartPanel = document.getElementById('cartPanel');
+
+        cartToggle.addEventListener('click', () => {
+            cartDrawer.classList.remove('pointer-events-none', 'opacity-0');
+            cartPanel.classList.remove('translate-x-full');
+        });
+
+        function closeCart() {
+            cartDrawer.classList.add('pointer-events-none', 'opacity-0');
+            cartPanel.classList.add('translate-x-full');
+        }
+
+        function checkoutCart() {
+            if (cart.length === 0) {
+                alert('Añade al menos un producto a tu pedido.');
+                return;
+            }
+            closeCart();
+            openOrderModal();
+        }
+
+        // Funciones de la ventana de pedido
+        function openOrderModal() {
+            document.getElementById('orderModal').classList.remove('hidden');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.add('hidden');
+        }
+
+        function submitPickupOrder(e) {
+            e.preventDefault();
+            closeOrderModal();
+            cart = [];
+            updateCartUI();
+            showToast('¡Pedido enviado a barra! Te avisaremos cuando esté listo.');
+        }
+
+        // Función auxiliar de notificaciones
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Inicialización al cargar
+        window.onload = function() {
+            renderBeans();
+            renderMenu();
+            calculateBrew();
+        };
+    </script>
+</body>
+</html>
