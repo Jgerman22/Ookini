@@ -3,18 +3,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prmara pagina</title>
+    <title>Listas y Enlaces</title>
 </head>
 <body>
     <h1>Hola Mundo!</h1><hr>
-    <p>
-        <strong>Esta es mi primera pagina web,
+    <p><strong>Esta es mi primera pagina web,</strong></p>
 
-        </strong> en mi pais se habla el español</p>
+<!--"blockquote" Este atributo permite que haya un salto de linia y centralice 
+el parrafo u oracion que quieras resaltar
     <blockquote>
         <strong>Esta es la mejor pagina</strong>
-    </blockquote>
+    </blockquote>--> 
 
-    <img src="Mis codigos/ookini_barra.png" alt="barra">
+    <!-- El atributo de Figure es un elemento padre el cual le da al elemento hijo digase "Figcaption" 
+     dar un texto descriptivo de la imagen que se esta colocando y que el usuario podra observar -->
+
+    <!-- <img src="imagenes_clases/ciudad-600x400.original.jpg" alt="Bosque" width="800px">
+
+    <img src="imagenes_clases/focos-200x150.original.jpg" alt="Focos" width="800px" height="600px">
+    <figure>
+        <img src="imagenes_clases/montana-400x250.jpg" alt="Montañas con lago cristalino">
+    <figcaption>Vista Panoramica de los Alpes Suezos</figcaption>
+    </figure> -->
+
+    <!--<ul>
+        <li> Juan </li>
+        <li>Pedro</li>
+        <li>Jose</li>
+        <li>Marcos</li>
+    
+    </ul>
+<!-- para dar una continuidad numerica es requeria en vez de "type" colocar un "star="con el
+  numero o letras que deseemos que empiece cuando hay una imagen de por medio"
+
+    <ol type="I">
+        <li>Leche</li>
+        <li>huevos</li>
+        <li>harina</li>
+        <li>azucar</li>
+        </ol>-->
+
+<!-- href="": indica a dónde lleva el enlace (URL, archivo, sección de la página, correo, etc.).
+target="": decide dónde abrirlo.- _blank: pestaña nueva.
+- _self: misma pestaña (valor habitual).
+- _parent y _top: útiles dentro de iframes.
+
+Texto del enlace: lo que la persona ve y puede pulsar.
+</a>: cierra el enlace.-->
+
+        <!--><a href="https://platzi.com" target="_blank"> Platzi</a>-->
+
+        <!--Utilidad: representa el encabezado de la página o de una sección.
+Se usa para títulos, logos, navegación y una breve introducción.
+Puede existir más de uno si, por ejemplo, cada <article> tiene su propio encabezado.-->
+        <header>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="Inicio">inicio</a>
+                    </li>
+                    <li>
+                        <a href="Servicio">Servicio</a>
+                    </li>
+                    <li>
+                        <a href="Contacto">Contacto</a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <!--Utilidad: contiene el contenido central y exclusivo de la página actual.
+        Se usa una sola vez por página.
+        No debe incluir elementos repetidos del sitio, como el menú general, barra lateral común 
+        o pie de página.-->
+        <main></main>
+
+        <!--Utilidad: representa el pie de página o el cierre de una sección.
+    Se usa para autoría, copyright, contacto, enlaces legales o información relacionada.
+    Puede haber más de uno: uno global al final de la página y otros dentro de artículos o secciones.-->
+        <footer></footer>
+
 </body>
 </html>
