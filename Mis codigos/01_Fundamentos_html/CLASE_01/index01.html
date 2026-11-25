@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formularios</title>
+</head>
+<body>
+
+    <!--action
+- Indica la URL o archivo que recibirá los datos del formulario.
+- Ejemplo: action="/registrar" envía la información a esa ruta.
+- Si se omite, el formulario se envía a la misma página actual.
+
+method
+- Indica cómo se mandan los datos.
+- Los más usados son get y post.
+
+Con method="get", los datos aparecen en la URL:
+Se usa normalmente para búsquedas, filtros o datos no privados.
+
+Con method="post", los datos se envían dentro de la petición, no en la URL. Se usa para registros, 
+inicios de sesión, compras o cuando se crean/modifican datos.
+
+Importante: todos los campos que quieras enviar deben tener atributo name: Sin name, 
+el navegador no incluirá ese valor al enviar el formulario.-->
+
+    <form action="/registrar-usuario" method="post">
+  <label for="nombre">Nombre:</label>
+  <input id="nombre" name="nombre" type="text">
+
+  <label for="correo">Correo:</label>
+  <input id="correo" name="correo" type="text">
+
+  <button type="submit">Registrarme</button>
+</form>
+    
+</body>
+</html>
