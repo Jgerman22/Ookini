@@ -1,11 +1,22 @@
 
 h1 {
-    color: rgb(208, 18, 18);
+    color: rgb(76, 63, 187);
     text-align: center;
-    border: 2px solid rgb(208, 18, 18);
+    border:inset 5px rgb(247, 195, 6);
 }
 
 body {
-    background-color: white;
+  margin: 0;
+  min-height: 100vh;
+  background-color: #0f0c29;
+  background-image:
+    radial-gradient(at 20% 20%, #000000 0, transparent 50%),
+    radial-gradient(at 80% 10%, #ffffff 0, transparent 50%),
+    radial-gradient(at 70% 80%, #fcfcff 0, transparent 50%),
+    radial-gradient(at 10% 90%, #1a1919 0, transparent 50%);
+  background-attachment: fixed;
 }
-
+.hero {
+    color: rgb(90, 122, 198);
+   text-align: center;
+}
