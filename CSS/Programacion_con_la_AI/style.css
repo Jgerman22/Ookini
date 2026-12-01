@@ -1,16 +1,11 @@
-p {
-    color: blue;
-}
 
 h1 {
     color: rgb(208, 18, 18);
-}
-
-body { 
-background-color
+    text-align: center;
+    border: 2px solid rgb(208, 18, 18);
 }
 
 body {
-    border: 2px solid grid-row-end: color:yellow;
+    background-color: white;
 }
 
