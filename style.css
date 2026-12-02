@@ -43,7 +43,7 @@ button.pri{background:var(--pink);border-color:var(--pink);color:#2a0612}
 .ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
 .step{background:var(--p);border:1px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center;font-size:14px;transition:transform .25s}
 .step b{display:block;font-size:15px}
-.step.on{background:var(--pink);color:#2a0612;border-color:var(--pink);transform:translateY(-6px)}
+.step.on{background:var(--pink);color:#ffffff;border-color:var(--pink);transform:translateY(-6px)}
 .step.no{opacity:.45}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
 .tabs button[aria-selected=true]{background:var(--sky);color:#06203a;border-color:var(--sky)}
