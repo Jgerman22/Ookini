@@ -1,0 +1,75 @@
+
+/* VOICE: herramienta de trabajo de un ejecutivo de ventas: directa, rápida, sin adornos.
+   IDEA: la ficha de descubrimiento que el vendedor llena en la llamada y que se convierte en propuesta.
+   PICTURE: la escalera de planes con el plan recomendado iluminado y los medidores de holgura.
+   COLOUR and TYPE: fondo azul profundo #0a2540, cielo #8fd3ff, blanco, rosa señal #ff5c8a; Hanken Grotesk.
+   LAYOUT: tres franjas: ficha + resultado, escalera, y pestañas speech / cadencia / objeciones / planes. */
+:root{color-scheme:dark;--bg:#0a2540;--p:#10304f;--p2:#163c60;--ink:#fff;--mut:#a9c3dc;--sky:#8fd3ff;--pink:#ff5c8a;--ok:#7fe0b4;--line:#24507a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:0 0 12px;font-weight:600}
+h3{font-size:17px;margin:18px 0 6px;font-weight:600;color:var(--sky)}
+.sub{color:var(--mut);margin:0;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
+.card{background:var(--p);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;font:16px "Hanken Grotesk",sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:44px}
+input:focus,select:focus,button:focus-visible,textarea:focus{outline:2px solid var(--sky);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+fieldset{border:0;padding:0;margin:14px 0 0}
+legend{font-size:14px;color:var(--sky);font-weight:600;margin-bottom:6px}
+.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+.chk label{display:flex;gap:8px;align-items:flex-start;color:var(--ink);margin:0;padding:6px 0;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none;accent-color:var(--pink)}
+.tag{font-size:12px;color:var(--mut)}
+button{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:var(--p2);color:var(--ink);cursor:pointer}
+button.pri{background:var(--pink);border-color:var(--pink);color:#2a0612}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.presets button{min-height:36px;padding:6px 12px;font-size:14px;font-weight:400}
+.res{position:sticky;top:12px}
+.plan{font-size:clamp(34px,5vw,52px);font-weight:700;line-height:1.05;color:var(--pink);margin:4px 0}
+.price{font-size:20px}.price b{font-size:28px}
+.nowrap{white-space:nowrap}
+.why{margin:10px 0 0;padding-left:20px}.why li{margin:3px 0}
+.warn{background:#3a1a2c;border-left:3px solid var(--pink);padding:8px 12px;border-radius:6px;margin-top:10px;font-size:15px}
+.note{background:var(--p2);padding:8px 12px;border-radius:6px;margin-top:8px;font-size:15px}
+.meter{margin-top:10px}.meter .l{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+.bar{height:10px;background:var(--bg);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sky);border-radius:6px}
+.bar i.hot{background:var(--pink)}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.step{background:var(--p);border:1px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center;font-size:14px;transition:transform .25s}
+.step b{display:block;font-size:15px}
+.step.on{background:var(--pink);color:#2a0612;border-color:var(--pink);transform:translateY(-6px)}
+.step.no{opacity:.45}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.tabs button[aria-selected=true]{background:var(--sky);color:#06203a;border-color:var(--sky)}
+.pane{display:none}.pane.on{display:block}
+.script{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:900px}
+.script p{margin:6px 0}.q{color:var(--sky)}
+.say{border-left:3px solid var(--sky);padding-left:12px}
+.cad{list-style:none;padding:0;margin:0;max-width:900px}
+.cad li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cad .d{font-size:22px;font-weight:700;color:var(--sky);white-space:nowrap}
+.cad li.now{background:var(--p2);border-radius:10px;padding:12px}
+.cad li.now .d{color:var(--pink)}
+.cad li.past{opacity:.55}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--sky);font-weight:600}
+td.n,th.n{text-align:right}
+.scroll{overflow-x:auto}
+.obj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:1100px}
+.obj div{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:14px}
+.obj b{color:var(--pink)}
+.saved{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.saved button{font-weight:400;font-size:14px;min-height:36px}
+.small{font-size:13px;color:var(--mut)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--sky);color:#06203a;padding:10px 16px;border-radius:8px;font-weight:600;display:none}
+a{color:var(--sky)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.res{position:static}.ladder{grid-template-columns:repeat(4,minmax(0,1fr))}.obj{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}.chk{grid-template-columns:minmax(0,1fr)}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.cad li{grid-template-columns:minmax(0,1fr);gap:4px}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.step{transition:none}}
