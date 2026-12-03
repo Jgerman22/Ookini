@@ -1,38 +1,27 @@
 
+html {
+    scroll-behavior: smooth;
+    font-size: 100%;
+}
+
+
+
+
 h1 {
     color: rgb(127, 49, 13);
     text-align: center;
-    border:inset 5px rgb(247, 195, 6);
+    border:currentColor 5px rgb(127, 101, 9);
+    font-family: 'times new roman', Times, serif;
+    font-size: 2.5rem;
 }
+
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #0f0c29;
-  background-image:
-    radial-gradient(at 20% 20%, #23c292 0, transparent 50%),
-    radial-gradient(at 80% 10%, #8d4922 0, transparent 50%),
-    radial-gradient(at 70% 80%, #704514 0, transparent 50%),
-    radial-gradient(at 10% 90%, #3be8bd 0, transparent 50%);
-  background-attachment: fixed;
-}
-.hero {
-    color: rgb(90, 122, 198);
-   text-align: center;
+  background-color: #ffffff;
+  background-image: linear-gradient(315deg, #f1f9f6 0%, #c2c1a7 74%);
+
 }
 
-table.contenedor {
-    width: 100%;
-    border-collapse: collapse;
-}
 
-table.contenedor th,
-table.contenedor td {
-    border: 2px solid #ddd;
-    padding: 10px;
-    text-align: left;
-}
-
-table.contenedor th {
-    background-color: #f2f2f2;
-}
