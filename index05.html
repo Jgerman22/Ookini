@@ -102,8 +102,11 @@
 <!-- LISTA -->
 <section class="pane" id="li" role="tabpanel" aria-labelledby="t-li">
 <div id="agenda"></div>
-<h2>Todas las visitas</h2>
-<div class="fld field-tight"><label for="q">Buscar en las visitas</label><input id="q" type="search" placeholder="Negocio, giro o resultado"></div>
+<h2>Historial de clientes</h2>
+<div class="g2 filtros">
+<div class="fld field-tight"><label for="q">Buscar cliente</label><input id="q" type="search" placeholder="Negocio, contacto, giro o teléfono"></div>
+<div class="fld field-tight"><label for="fres">Resultado</label><select id="fres"><option value="">Todos los resultados</option><option>Interesado</option><option>Creó demo</option><option>Volver otro día</option><option>No está el dueño</option><option>No interesado</option><option>Activó su plan</option></select></div>
+</div>
 <div id="list" role="status"></div>
 </section>
 <p class="small small-footer">Precios en USD más impuestos, de la página pública de Adm Cloud (dic 2026). Funciones por pack según el código del ERP (release del 1 dic 2026).</p>
@@ -114,7 +117,15 @@
 <button type="button" class="btn" id="bNew"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Nueva visita</button>
 </div></footer>
 
-<dialog id="dlg" aria-labelledby="dlgT" aria-describedby="dlgB">
+<dialog id="det" class="dlg-det" aria-labelledby="detT">
+<div class="det-in">
+<div class="det-head"><h2 id="detT"></h2><button type="button" class="btn btn-sm" id="detX" aria-label="Cerrar detalle" title="Cerrar detalle"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<div class="det-body" id="detB"></div>
+<div class="det-foot acts" id="detActs"></div>
+</div>
+</dialog>
+
+<dialog id="dlg"aria-labelledby="dlgT" aria-describedby="dlgB">
 <div class="dialog-header"><h3 id="dlgT"></h3><button type="button" class="btn btn-sm" id="dlgX" aria-label="Cerrar" title="Cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
 <p id="dlgB" class="dialog-message"></p>
 <div class="acts"><button type="button" class="btn" id="dlgNo">Cancelar</button><button type="button" class="btn btn-danger" id="dlgYes"></button></div>

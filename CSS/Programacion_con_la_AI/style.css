@@ -2,20 +2,26 @@ table {
   padding: 10px 24px;
 }
 
+body {
+  background: linear-gradient(135deg, rgb(15, 23, 42), rgb(30, 64, 175));
+  min-height: 100vh;
+}
+
 th, td {
-    border: 2px outset #000000 ; 
+  color: rgb(247, 247, 247);
+  border: 2px outset #f3f3f3 ; 
   text-align: left;
   padding: 15px;
 }
 
 th {
-  background-color: rgb(96, 58, 58);
+  background: linear-gradient(to right, rgb(183, 20, 20), rgb(255, 255, 255));
   color: white;
   text-align: left;
 }
 
 #background {
-  background-color: #6e4949;
+  background: linear-gradient(to right, rgb(205, 40, 40), rgb(255, 255, 255));
   padding: 20px;
   margin: 20px;
   border-radius: 100px;

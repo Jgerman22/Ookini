@@ -169,11 +169,36 @@ function mostrarPlan(s,r){const p=r.plan,d=obtenerDiaDePrueba(s);
  r.warn.forEach(w=>h+=crearAvisoVisual('warn','alert-triangle',escaparHTML(w)));r.notes.forEach(w=>h+=crearAvisoVisual('info','info-circle',escaparHTML(w)));
  obtenerElemento('resC').innerHTML=h;
  obtenerElemento('ladder').innerHTML=planes.map((pp,i)=>`<button type="button" class="step${i<r.lv?' short':''}" aria-pressed="${i===r.lv}" data-i="${i}"><b>${pp.n}</b>${formatearPrecio(pp.a)} al mes<br>${pp.u} usuarios${i===r.lv&&r.plan.n!==pp.n?`<br>${escaparHTML(r.plan.n)}`:''}${i<r.recLv?`<br>${crearInsignia('neutral','circle-x','No cubre')}`:''}${r.manual&&i===r.recLv?`<br>${crearInsignia('info','info-circle','Recomendado')}`:''}</button>`).join('')}
-function mostrarComparativa(){const X=[...planes,{...planesEspecializados.nom,u:8,tx:3000,wh:100},{...planesEspecializados.man,u:8,tx:3000,wh:100}];const hd=[...planes.map(p=>p.n),'PP Nómina','PP Manufactura'];
- const yes=t=>`${crearIcono('circle-check')} Sí`,no=`${crearIcono('minus')} No`;
- const rows=[['Pago anual, por mes',...X.map(p=>p.a)],['Pago mensual',...X.map(p=>p.m)],['Usuarios',...X.map(p=>p.u)],['Transacciones al mes',...X.map(p=>p.tx.toLocaleString('en-US'))],['Almacenes',...X.map(p=>p.wh)]].map(r=>[escaparHTML(r[0]),...r.slice(1).map(escaparHTML)]);
- todasLasNecesidades.filter(i=>!i.x).forEach(i=>rows.push([escaparHTML(i.l),...X.map((_,k)=>(i.v?((k===4&&i.v==='nom')||(k===5&&i.v==='man')):(Math.min(k,3)>=i.t))?yes():no)]));
- obtenerElemento('cmp').innerHTML=`<div class="tb-wrap" role="region" aria-label="Comparativa de packs" tabindex="0"><table class="tb"><caption>Precios en USD por mes, más impuestos. PP Nómina incluye 25 empleados.</caption><thead><tr><th scope="col" class="tb-sticky">Concepto</th>${hd.map(h=>`<th scope="col" class="num">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><th scope="row" class="tb-sticky concept-cell">${r[0]}</th>${r.slice(1).map(c=>`<td class="num">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="help">Todos los packs incluyen portal de clientes, API, asistente de IA y multimoneda.</p>`}
+// Comparativa agrupada: precio, capacidad y funciones; resalta el pack elegido y lo que el cliente necesita
+const columnaDelPack=n=>n===planesEspecializados.nom.n?4:n===planesEspecializados.man.n?5:planes.findIndex(p=>p.n===n);
+function mostrarComparativa(r){
+ const X=[...planes,{...planesEspecializados.nom,u:8,tx:3000,wh:100,ne:25},{...planesEspecializados.man,u:8,tx:3000,wh:100}];
+ const cortos=['Basic','Standard','Premium','Premium Plus','PP Nómina','PP Manufactura'];
+ const sel=columnaDelPack(r.plan.n),rec=columnaDelPack(r.recN),col=k=>k===sel?' col-sel':'';
+ const incluye=(i,k)=>i.v?((k===4&&i.v==='nom')||(k===5&&i.v==='man')):Math.min(k,3)>=i.t;
+ const marca=(cls,icon,t)=>`<span class="cmp-m ${cls}">${crearIcono(icon)}<span>${t}</span></span>`;
+ const SI=marca('cmp-yes','circle-check','Sí'),NO=marca('cmp-no','minus','No'),FALTA=marca('cmp-miss','circle-x','No'),APARTE=marca('cmp-extra','plus','Aparte');
+ const necesita=t=>`<span class="need-tag">Lo necesita${t?': '+escaparHTML(t):''}</span>`;
+ const fila=(concepto,celdas,clase='')=>`<tr${clase?` class="${clase}"`:''}><th scope="row" class="tb-sticky">${concepto}</th>${celdas.map((c,k)=>`<td class="${col(k).trim()}">${c}</td>`).join('')}</tr>`;
+ const grupo=(t,sub,filas)=>`<tbody><tr class="tb-group"><th scope="rowgroup" colspan="${X.length+1}"><span class="tb-group-in"><b>${t}</b>${sub?`<span>${sub}</span>`:''}</span></th></tr>${filas.join('')}</tbody>`;
+ const cap=(v,max)=>v>max?`<span class="cmp-over">${max.toLocaleString('en-US')}</span>`:max.toLocaleString('en-US');
+ let h=grupo('Precio','USD por mes, más impuestos',[
+  fila('Pago anual, por mes',X.map(p=>`<b>${formatearPrecio(p.a)}</b>`)),
+  fila('Pago mes a mes',X.map(p=>formatearPrecio(p.m))),
+  fila('Total al año, pago anual',X.map(p=>formatearPrecio(p.a*12))),
+  fila('Ahorro al año con pago anual',X.map(p=>`<span class="cmp-save">${formatearPrecio((p.m-p.a)*12)}</span>`))]);
+ h+=grupo('Capacidad','Límites de cada pack',[
+  fila(`Usuarios a la vez ${necesita(r.u)}`,X.map(p=>cap(r.u,p.u))),
+  fila(`Transacciones al mes ${r.tx?necesita(r.tx.toLocaleString('en-US')):''}`,X.map(p=>cap(r.tx,p.tx))),
+  fila(`Almacenes ${r.wh?necesita(r.wh):''}`,X.map(p=>cap(r.wh,p.wh))),
+  fila(`Empleados en nómina ${r.sel.some(i=>i.id==='nom')&&r.ne?necesita(r.ne):''}`,X.map(p=>p.ne?`${p.ne} incluidos`:'<span class="cmp-no">—</span>'))]);
+ gruposDeNecesidades.forEach(g=>{
+  h+=grupo(escaparHTML(g.g),'',g.items.map(i=>{const lo=!!r.sel.find(x=>x.id===i.id);
+   return fila(`${escaparHTML(i.l)}${lo?' '+necesita():''}`,X.map((_,k)=>i.x?APARTE:incluye(i,k)?SI:lo?FALTA:NO),lo?'row-need':'')}))});
+ const cabecera=X.map((p,k)=>`<th scope="col" class="cmp-h${col(k)}"><span class="cmp-n">${cortos[k]}</span><span class="cmp-p">${formatearPrecio(p.a)}<small> al mes</small></span>${k===rec?crearInsignia('info','target-arrow','Recomendado'):''}${k===sel&&sel!==rec?crearInsignia('neutral','circle-check','Elegido'):''}</th>`).join('');
+ obtenerElemento('cmp').innerHTML=`<div class="tb-wrap" role="region" aria-label="Comparativa de packs" tabindex="0"><table class="tb tb-cmp"><caption>Columna resaltada: ${escaparHTML(r.plan.n)}. Desliza a los lados para ver todos los packs.</caption><thead><tr><th scope="col" class="tb-sticky">Concepto</th>${cabecera}</tr></thead>${h}</table></div>
+<ul class="cmp-legend" aria-label="Leyenda"><li>${SI} incluido</li><li>${NO} no incluido</li><li>${FALTA} lo necesita y el pack no lo trae</li><li>${APARTE} se contrata aparte</li><li><span class="cmp-over">0</span> no alcanza para este cliente</li></ul>
+<p class="help">Todos los packs incluyen portal de clientes, API, asistente de IA y multimoneda.</p>`}
 
 // ---------- Speech de la visita ----------
 function normalizarTelefonoWhatsApp(t){let d=String(t).replace(/\D/g,'');if(d.length===10&&/^(809|829|849)/.test(d))d='1'+d;return d}
@@ -209,10 +234,10 @@ function mostrarGuion(s,r){
 <h3 class="speech-step-title">6. Cierre en la visita: crear la prueba ahí mismo</h3>
 <p class="say">Lo mejor es que lo pruebe 15 días gratis, y yo lo acompaño cada dos días por llamada o WhatsApp. Si le parece, la creamos ahora mismo desde su teléfono con su correo, y le dejo cargados un par de productos para que haga su primera factura. ¿Qué correo usa para el negocio?</p>
 <h3 class="speech-step-title">7. Si dice «déjeme pensarlo»</h3>
-<p class="say">Claro. ¿Le parece si le escribo el [día] por WhatsApp y le paso a mostrar 15 minutos con su contador? Así calcularRecomendacion con todo claro.</p>
+<p class="say">Claro. ¿Le parece si le escribo el [día] por WhatsApp y le paso a mostrar 15 minutos con su contador? Así decide con todo claro.</p>
 <h3 class="speech-step-title">8. WhatsApp el mismo día</h3>
 <p class="say">${escaparHTML(wa)}</p>
-<div class="acts">${s.tel?`<a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/${escaparHTML(normalizarTelefonoWhatsApp(s.tel))}?text=${encodeURIComponent(wa)}">${crearIcono('brand-whatsapp')}Enviar por WhatsApp a ${escaparHTML(s.tel)}</a>`:''}<button type="button" class="btn" id="bSp">${crearIcono('copiarTexto')}Copiar speech</button></div>
+<div class="acts">${s.tel?`<a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/${escaparHTML(normalizarTelefonoWhatsApp(s.tel))}?text=${encodeURIComponent(wa)}">${crearIcono('brand-whatsapp')}Enviar por WhatsApp a ${escaparHTML(s.tel)}</a>`:''}<button type="button" class="btn" id="bSp">${crearIcono('copy')}Copiar speech</button></div>
 ${s.tel?'':`<p class="help">Para enviarlo por WhatsApp, anota el teléfono en la pestaña Visita.</p>`}
 </div>
 <h2>Objeciones en el mostrador</h2>
@@ -232,7 +257,7 @@ function crearContactos(s,r){
  {d:0,ch:'wa',t:'Bienvenida',o:'Que entre a su cuenta y agendar la sesión guiada.',m:`${hola}, le saluda [tu nombre] de Adm Cloud. ¡Bienvenido a su prueba gratis! Tiene 15 días, hasta el ${venc}, y yo lo voy a acompañar en el proceso. ¿Le parece si agendamos 30 minutos para dejar su cuenta lista con sus productos y hacer su primera factura juntos?`},
  {d:2,ch:'tel',t:'Arranque',o:'Que haga su primera factura. Si no ha entrado, háganlo juntos en la llamada.',q:['¿Pudo entrar a su cuenta? ¿Qué le pareció?','¿Ya registró los datos de su empresa y su logo?','¿Cargamos ahora 5 productos y 2 clientes para hacer su primera factura?','¿Qué es lo primero que quiere resolver con el sistema?'],m:vm},
  {d:4,ch:'wa',t:'Primer logro',o:'Mostrarle una función que resuelva su dolor y confirmar que usa la cuenta.',m:`${hola}, ¿cómo va con Adm Cloud? Una idea para ${e}: con el sistema puede ${tip}. Si quiere se lo muestro en 10 minutos por videollamada. ¿Ya pudo hacer su primera factura?`},
- {d:6,ch:'tel',t:'Revisión de uso',o:'Saber qué le falta y quién más calcularRecomendacion.',q:['¿Qué ha podido hacer en estos días?','¿Hubo algo que no encontró o no funcionó como esperaba?','Además de usted, ¿quién más calcularRecomendacion? ¿Su contador, un socio?','¿Lo invitamos a la próxima llamada?'],m:vm},
+ {d:6,ch:'tel',t:'Revisión de uso',o:'Saber qué le falta y quién más decide.',q:['¿Qué ha podido hacer en estos días?','¿Hubo algo que no encontró o no funcionó como esperaba?','Además de usted, ¿quién más decide? ¿Su contador, un socio?','¿Lo invitamos a la próxima llamada?'],m:vm},
  {d:8,ch:'wa',t:'Propuesta',o:'Enviar plan y precio a mitad de la prueba.',m:`${hola}, ya va por la mitad de su prueba. Por lo que hemos visto, el plan que mejor encaja con ${e} es ${pn}: ${formatearPrecio(r.plan.a)} al mes pagando anual (ahorra 2 meses) o ${formatearPrecio(r.plan.m)} mes a mes, más impuestos. Incluye actualizaciones, respaldo y soporte. ¿Tiene alguna duda que le pueda aclarar?`},
  {d:10,ch:'tel',t:'Resolver dudas',o:'Responder objeciones y acordar una fecha de decisión.',q:['¿Qué le pareció la propuesta?','¿Hay algo que le impida decidir?','¿Lo revisó con su contador o socio?',`Si todo está claro, ¿lo dejamos activado antes del ${venc}?`],m:vm},
  {d:12,ch:'wa',t:'Faltan 3 días',o:'Recordar el vencimiento sin presionar.',m:`${hola}, le recuerdo que su prueba de Adm Cloud vence el ${venc}. Todo lo que ya configuró se queda al activar su plan ${pn}. ¿Qué le falta para decidir? Con gusto se lo resuelvo.`},
@@ -257,7 +282,7 @@ function mostrarSeguimiento(s,r){
   if(x.ch==='tel'){h+=x.q.map(q=>`<p class="q">${escaparHTML(q)}</p>`).join('');
    if(s.tel)h+=`<div class="acts"><a class="btn" href="tel:${escaparHTML(s.tel.replace(/[^\d+]/g,''))}">${crearIcono('phone')}Llamar al ${escaparHTML(s.tel)}</a></div>`;
    h+=`<p class="small small-spaced">Si no contesta, envía este WhatsApp:</p>`}
-  h+=`<p class="say" id="msg_${x.d}">${escaparHTML(x.m)}</p><div class="acts">${s.tel?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${escaparHTML(normalizarTelefonoWhatsApp(s.tel))}?text=${encodeURIComponent(x.m)}">${crearIcono('brand-whatsapp')}Abrir WhatsApp</a>`:''}<button type="button" class="btn" data-cp="${x.d}">${crearIcono('copiarTexto')}Copiar mensaje</button></div>
+  h+=`<p class="say" id="msg_${x.d}">${escaparHTML(x.m)}</p><div class="acts">${s.tel?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${escaparHTML(normalizarTelefonoWhatsApp(s.tel))}?text=${encodeURIComponent(x.m)}">${crearIcono('brand-whatsapp')}Abrir WhatsApp</a>`:''}<button type="button" class="btn" data-cp="${x.d}">${crearIcono('copy')}Copiar mensaje</button></div>
   <div class="g2 form-grid-tight"><div class="fld"><label for="sr_${x.d}">Resultado</label><select id="sr_${x.d}">${RES[x.ch].map(o=>`<option>${o}</option>`).join('')}</select></div><div class="fld"><label for="sn_${x.d}">Nota</label><input id="sn_${x.d}"></div></div>
    <button type="button" class="btn${i===nowIdx?' btn-primary':''} button-wide-spaced" data-done="${x.d}">${crearIcono('circle-check')}Marcar como hecho</button></details></li>`});
  obtenerElemento('cd').innerHTML=h+'</ol>'}
@@ -276,23 +301,85 @@ function obtenerAgenda(){return list.map(v=>({v,p:obtenerSeguimientoPendiente(v)
 const RESB={'Interesado':['info','target-arrow'],'Creó demo':['info','calendar-event'],'Volver otro día':['warn','clock'],'No está el dueño':['warn','clock'],'No interesado':['neutral','circle-x'],'Activó su plan':['ok','circle-check']};
 async function mostrarVisitas(){const q=obtenerElemento('q').value.toLowerCase().trim();
  const A=obtenerAgenda();
- obtenerElemento('obtenerAgenda').innerHTML=A.length?`<h2>Hoy toca (${A.length})</h2>`+A.map(({v,p})=>`<button type="button" class="row-btn" data-open="${escaparHTML(v.id)}" data-navegarA="cd"><span><b>${escaparHTML(v.emp)}</b><br><span class="small">Día ${p.t.d} · ${p.t.ch==='tel'?'Llamada':'WhatsApp'}: ${escaparHTML(p.t.t)}${p.n>1?` · ${p.n} pendientes`:''}</span></span>${p.late>0?crearInsignia('warn','alert-triangle',`Atrasado ${p.late} d`):crearInsignia('info','clock','Hoy')}</button>`).join('')
+ obtenerElemento('agenda').innerHTML=A.length?`<h2>Hoy toca (${A.length})</h2>`+A.map(({v,p})=>`<button type="button" class="row-btn" data-open="${escaparHTML(v.id)}" data-ir="cd"><span><b>${escaparHTML(v.emp)}</b><br><span class="small">Día ${p.t.d} · ${p.t.ch==='tel'?'Llamada':'WhatsApp'}: ${escaparHTML(p.t.t)}${p.n>1?` · ${p.n} pendientes`:''}</span></span>${p.late>0?crearInsignia('warn','alert-triangle',`Atrasado ${p.late} d`):crearInsignia('info','clock','Hoy')}</button>`).join('')
   :(list.some(v=>v.fdemo&&!STOP.includes(v.res))?`<h2>Hoy toca</h2>${crearAvisoVisual('ok','circle-check','Nada pendiente para hoy.')}`:'');
  if(!list.length){obtenerElemento('list').innerHTML=`<div class="card empty">${crearIcono('map-pin')}<h3 class="empty-heading">Todavía no hay visitas</h3><p>Aquí se guardan los negocios que visitas, con su foto, ubicación, plan y seguimiento.</p><button type="button" class="btn btn-primary" data-new="1">${crearIcono('plus')}Registrar la primera visita</button></div>`;return}
- const L=list.filter(v=>!q||[v.emp,v.giro,v.res,v.con].join(' ').toLowerCase().includes(q));
- if(!L.length){obtenerElemento('list').innerHTML=`<div class="card empty"><h3>Ninguna visita coincide con «${escaparHTML(obtenerElemento('q').value)}»</h3><p>Hay ${list.length} visita${list.length===1?'':'s'} en total. Quita la búsqueda para verlas.</p><button type="button" class="btn" data-clear="1">${crearIcono('x')}Quitar la búsqueda</button></div>`;return}
+ const fr=obtenerElemento('fres').value;
+ const L=list.filter(v=>(!fr||v.res===fr)&&(!q||[v.emp,v.giro,v.res,v.con,v.tel].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.saved||0)-(a.saved||0));
+ if(!L.length){obtenerElemento('list').innerHTML=`<div class="card empty"><h3>Ninguna visita coincide con la búsqueda</h3><p>Hay ${list.length} visita${list.length===1?'':'s'} en total. Quita los filtros para verlas.</p><button type="button" class="btn" data-clear="1">${crearIcono('x')}Quitar los filtros</button></div>`;return}
  const th=await Promise.all(L.map(v=>v.photos&&v.photos[0]?obtenerUrlDeFoto(v.photos[0]):null));
- obtenerElemento('list').innerHTML=`<p class="small">${L.length} de ${list.length} visitas</p>`+L.map((v,i)=>{const r=calcularRecomendacion({...v},false),d=obtenerDiaDePrueba(v),ml=obtenerEnlaceDelMapa(v),[k,icn]=RESB[v.res]||['neutral','circle'];
-  return`<article class="vis"><div class="th">${th[i]?`<img alt="" src="${th[i]}">`:crearIcono('camera')}</div><div><b>${escaparHTML(v.emp||'Sin definir')}</b><div class="m">${escaparHTML(v.giro||'')}${v.fvis?` · visitado el <span class="dt">${formatearFecha(v.fvis)}</span>`:''}</div><div class="m">${escaparHTML(r.recN)}${d!=null&&d>=0&&d<=15?` · día ${d} de 15`:''}${v.fprox?` · próximo contacto <span class="dt">${formatearFecha(v.fprox)}</span>`:''}</div><div class="visit-status">${crearInsignia(k,icn,v.res)}</div>
-  <div class="acts"><button type="button" class="btn btn-sm" data-open="${escaparHTML(v.id)}">Abrir</button>${v.fdemo?`<button type="button" class="btn btn-sm" data-open="${escaparHTML(v.id)}" data-navegarA="cd">Seguimiento</button>`:''}${ml?`<a class="btn btn-sm" href="${escaparHTML(ml)}" target="_blank" rel="noopener">${crearIcono('map-pin')}Mapa</a>`:''}<button type="button" class="btn btn-sm" data-del="${escaparHTML(v.id)}" aria-label="Borrar la visita de ${escaparHTML(v.emp||'Sin definir')}" title="Borrar la visita de ${escaparHTML(v.emp||'Sin definir')}">${crearIcono('trash')}Borrar</button></div></div></article>`}).join('')}
+ obtenerElemento('list').innerHTML=`<p class="small">${L.length} de ${list.length} clientes · el más reciente primero</p>`+L.map((v,i)=>{const r=calcularRecomendacion({...v},false),d=obtenerDiaDePrueba(v),ml=obtenerEnlaceDelMapa(v),[k,icn]=RESB[v.res]||['neutral','circle'],nh=obtenerHistorial(v).length;
+  return`<article class="vis"><div class="th">${th[i]?`<img alt="" src="${th[i]}">`:crearIcono('camera')}</div><div><b>${escaparHTML(v.emp||'Sin definir')}</b><div class="m">${escaparHTML(v.giro||'')}${v.fvis?` · visitado el <span class="dt">${formatearFecha(v.fvis)}</span>`:''}</div><div class="m">${escaparHTML(r.recN)}${d!=null&&d>=0&&d<=15?` · día ${d} de 15`:''}${v.fprox?` · próximo contacto <span class="dt">${formatearFecha(v.fprox)}</span>`:''}</div><div class="m">${crearIcono('history')} ${v.saved?`Actualizado el <span class="dt">${formatearFechaHora(v.saved)}</span> · `:''}${nh} movimiento${nh===1?'':'s'}</div><div class="visit-status">${crearInsignia(k,icn,v.res)}</div>
+  <div class="acts"><button type="button" class="btn btn-sm btn-primary" data-det="${escaparHTML(v.id)}">${crearIcono('history')}Ver detalle</button><button type="button" class="btn btn-sm" data-open="${escaparHTML(v.id)}">Editar</button>${v.fdemo?`<button type="button" class="btn btn-sm" data-open="${escaparHTML(v.id)}" data-ir="cd">Seguimiento</button>`:''}${ml?`<a class="btn btn-sm" href="${escaparHTML(ml)}" target="_blank" rel="noopener">${crearIcono('map-pin')}Mapa</a>`:''}<button type="button" class="btn btn-sm" data-del="${escaparHTML(v.id)}" aria-label="Borrar la visita de ${escaparHTML(v.emp||'Sin definir')}" title="Borrar la visita de ${escaparHTML(v.emp||'Sin definir')}">${crearIcono('trash')}Borrar</button></div></div></article>`}).join('')}
 obtenerElemento('q').addEventListener('input',mostrarVisitas);
+obtenerElemento('fres').addEventListener('change',mostrarVisitas);
+function abrirVisita(id,pane){const v=list.find(x=>x.id===id);if(!v)return;
+ manual=null;escribirFormulario(v);actualizarTodo();navegarA(pane||'vi');window.scrollTo(0,0);mostrarAviso(`Abierta la visita de ${v.emp}.`,'info')}
 obtenerElemento('li').onclick=ev=>{
  if(ev.target.closest('[data-new]')){crearVisitaNueva();navegarA('vi');return}
- if(ev.target.closest('[data-clear]')){obtenerElemento('q').value='';mostrarVisitas();obtenerElemento('q').focus();return}
+ if(ev.target.closest('[data-clear]')){obtenerElemento('q').value='';obtenerElemento('fres').value='';mostrarVisitas();obtenerElemento('q').focus();return}
+ const det=ev.target.closest('[data-det]');if(det){mostrarDetalle(det.dataset.det,det);return}
  const del=ev.target.closest('[data-del]');if(del){const v=list.find(x=>x.id===del.dataset.del);if(!v)return;
   mostrarConfirmacion(`¿Borrar la visita de ${v.emp||'Sin definir'}?`,'Se borran sus datos, fotos y seguimiento de este teléfono. No se puede deshacer.','Borrar visita',del,()=>{(v.photos||[]).forEach(eliminarFoto);list=list.filter(x=>x.id!==v.id);guardarVisitas();if(visitaActual.id===v.id)visitaActual.id=null;mostrarVisitas();actualizarTodo();mostrarAviso(`Visita de ${v.emp||'Sin definir'} borrada.`,'ok')});return}
- const op=ev.target.closest('[data-open]');if(!op)return;const v=list.find(x=>x.id===op.dataset.open);if(!v)return;
- manual=null;escribirFormulario(v);actualizarTodo();navegarA(op.dataset.navegarA||'vi');window.scrollTo(0,0);mostrarAviso(`Abierta la visita de ${v.emp}.`,'info')};
+ const op=ev.target.closest('[data-open]');if(op)abrirVisita(op.dataset.open,op.dataset.ir)};
+
+// ---------- Historial y detalle de cada cliente ----------
+const etiquetasCampos={emp:'Negocio',con:'Contacto',tel:'Teléfono',dir:'Dirección',giro:'Giro',res:'Resultado',fvis:'Fecha de visita',fdemo:'Inicio de la prueba',fprox:'Próximo contacto',usr:'Usuarios',tx:'Transacciones al mes',alm:'Almacenes',nemp:'Empleados',hoy:'Hoy usa',dolor:'Dolor principal',nota:'Notas'};
+const camposDeFecha=['fvis','fdemo','fprox'];
+const recortar=(t,n=60)=>{t=String(t??'').trim();return t.length>n?t.slice(0,n-1)+'…':t};
+const formatearFechaHora=ts=>{const d=new Date(ts);return`${formatearFecha(d)}, ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+const valorLegible=(f,v)=>v===''?'vacío':camposDeFecha.includes(f)?formatearFecha(v):`«${recortar(v)}»`;
+// Compara la versión anterior con la nueva y describe cada cambio en una línea
+function calcularCambios(a,b){
+ if(!a)return['Cliente registrado'];const c=[];
+ Object.keys(etiquetasCampos).forEach(f=>{const x=String(a[f]??'').trim(),y=String(b[f]??'').trim();if(x!==y)c.push(`${etiquetasCampos[f]}: ${valorLegible(f,x)} → ${valorLegible(f,y)}`)});
+ const puestas=todasLasNecesidades.filter(i=>b[i.id]&&!a[i.id]).map(i=>i.l),quitadas=todasLasNecesidades.filter(i=>a[i.id]&&!b[i.id]).map(i=>i.l);
+ if(puestas.length)c.push('Necesidades agregadas: '+puestas.join(', '));
+ if(quitadas.length)c.push('Necesidades quitadas: '+quitadas.join(', '));
+ const fa=(a.photos||[]).length,fb=(b.photos||[]).length;if(fa!==fb)c.push(`Fotos: ${fa} → ${fb}`);
+ if(a.lat!==b.lat||a.lng!==b.lng)c.push(b.lat!=null?'Ubicación actualizada':'Ubicación quitada');
+ const sa=a.seg||{},sb=b.seg||{};
+ Object.keys(sb).filter(k=>!sa[k]).forEach(k=>c.push(`Seguimiento del día ${k} hecho: ${sb[k].r}${sb[k].n?' · '+recortar(sb[k].n,40):''}`));
+ Object.keys(sa).filter(k=>!sb[k]).forEach(k=>c.push(`Seguimiento del día ${k} vuelve a pendiente`));
+ const pa=calcularRecomendacion({...a},false).recN,pb=calcularRecomendacion({...b},false).recN;if(pa!==pb)c.push(`Pack recomendado: ${pa} → ${pb}`);
+ return c}
+// Movimientos del cliente, del más reciente al más antiguo. Las visitas guardadas antes del historial muestran su fecha de registro.
+function obtenerHistorial(v){const h=[...(v.hist||[])];
+ if(!h.length||h[0].c[0]!=='Cliente registrado'){const t=parseInt(String(v.id||'').slice(1),10);if(t)h.unshift({at:t,c:['Cliente registrado'],previo:true})}
+ return h.reverse()}
+
+async function mostrarDetalle(id,from){const v=list.find(x=>x.id===id);if(!v)return;
+ const r=calcularRecomendacion({...v},false),ml=obtenerEnlaceDelMapa(v),[k,icn]=RESB[v.res]||['neutral','circle'],d=obtenerDiaDePrueba(v);
+ const fotos=(await Promise.all((v.photos||[]).map(obtenerUrlDeFoto))).filter(Boolean);
+ const vacio='<span class="det-empty">Sin dato</span>';
+ const txt=x=>String(x??'').trim()?escaparHTML(x):vacio;
+ const fecha=x=>x?`<span class="dt">${formatearFecha(x)}</span>`:vacio;
+ const dato=(t,x)=>`<div class="det-item"><dt>${t}</dt><dd>${x}</dd></div>`;
+ const seccion=(t,x)=>`<section class="det-sec"><h3>${t}</h3>${x}</section>`;
+ const tel=String(v.tel||'').trim();
+ const seg=Object.entries(v.seg||{}).sort((a,b)=>a[0]-b[0]);
+ const hist=obtenerHistorial(v);
+ let h=`<div class="det-top"><div>${crearInsignia(k,icn,v.res)} <span class="small">${escaparHTML(v.giro||'Sin giro')}</span></div></div>`;
+ if(fotos.length)h+=`<div class="det-fotos">${fotos.map((u,i)=>`<img src="${u}" alt="Foto ${i+1} de ${escaparHTML(v.emp)}">`).join('')}</div>`;
+ h+=seccion('Contacto',`<dl class="det-grid">${dato('Contacto',txt(v.con))}${dato('Teléfono',tel?`<a href="tel:${escaparHTML(tel.replace(/[^\d+]/g,''))}">${escaparHTML(tel)}</a>`:vacio)}${dato('Dirección',txt(v.dir))}${dato('Ubicación',ml?`<a href="${escaparHTML(ml)}" target="_blank" rel="noopener">Ver en Google Maps</a>`:vacio)}</dl>`);
+ h+=seccion('Visita y prueba',`<dl class="det-grid">${dato('Fecha de visita',fecha(v.fvis))}${dato('Inicio de la prueba',v.fdemo?`${fecha(v.fdemo)}${d!=null&&d>=0&&d<=15?` · día ${d} de 15`:d>15?' · vencida':''}`:vacio)}${dato('Próximo contacto',fecha(v.fprox))}${dato('Hoy usa',txt(v.hoy))}</dl>`);
+ h+=seccion('Operación',`<dl class="det-grid det-grid-4">${dato('Usuarios',convertirNumero(v.usr))}${dato('Transacciones al mes',convertirNumero(v.tx).toLocaleString('en-US'))}${dato('Almacenes',convertirNumero(v.alm))}${dato('Empleados',convertirNumero(v.nemp))}</dl>`);
+ h+=seccion('Pack recomendado',`<p class="det-plan"><b>${escaparHTML(r.recN)}</b> · ${formatearPrecio(r.plan.a)} al mes con pago anual · ${formatearPrecio(r.plan.m)} mes a mes</p>${r.out.length?crearAvisoVisual('warn','alert-triangle','No cabe en un pack: '+escaparHTML(r.out.join('; '))):''}`);
+ h+=seccion('Qué necesita',r.sel.length?`<ul class="det-tags">${r.sel.map(i=>`<li>${escaparHTML(i.l)}</li>`).join('')}</ul>`:`<p>${vacio}</p>`);
+ h+=seccion('Dolor y notas',`<dl class="det-grid det-grid-1">${dato('Dolor principal',txt(v.dolor))}${dato('Notas de la visita',txt(v.nota))}</dl>`);
+ h+=seccion(`Seguimiento (${seg.length} contacto${seg.length===1?'':'s'})`,seg.length?`<ul class="det-list">${seg.map(([dia,x])=>`<li><b>Día ${dia}</b> · <span class="dt">${formatearFecha(x.at)}</span> · ${escaparHTML(x.r)}${x.n?` · ${escaparHTML(x.n)}`:''}</li>`).join('')}</ul>`:`<p class="small">${v.fdemo?'Todavía no hay contactos hechos.':'La prueba no ha empezado.'}</p>`);
+ h+=seccion(`Historial (${hist.length})`,`<ol class="tl">${hist.map(e=>`<li><div class="tl-hd"><span class="dt">${formatearFechaHora(e.at)}</span>${e.res?(([kk,ii])=>crearInsignia(kk,ii,e.res))(RESB[e.res]||['neutral','circle']):''}${e.plan?`<span class="small">${escaparHTML(e.plan)}</span>`:''}</div><ul>${e.c.map(x=>`<li>${escaparHTML(x)}</li>`).join('')}</ul>${e.previo?'<p class="small">Guardado antes de que existiera el historial; los cambios anteriores no se registraron.</p>':''}</li>`).join('')}</ol>`);
+ obtenerElemento('detT').textContent=v.emp||'Sin definir';
+ obtenerElemento('detB').innerHTML=h;
+ obtenerElemento('detActs').innerHTML=`<button type="button" class="btn" data-crm="${escaparHTML(v.id)}">${crearIcono('copy')}Copiar nota CRM</button>${v.fdemo?`<button type="button" class="btn" data-open="${escaparHTML(v.id)}" data-ir="cd">${crearIcono('calendar-event')}Seguimiento</button>`:''}<button type="button" class="btn btn-primary" data-open="${escaparHTML(v.id)}">Editar visita</button>`;
+ detFrom=from;const dl=obtenerElemento('det');try{dl.showModal()}catch(e){dl.setAttribute('open','')}obtenerElemento('detB').scrollTop=0;obtenerElemento('detX').focus()}
+let detFrom=null;
+function cerrarDetalle(){try{obtenerElemento('det').close()}catch(e){obtenerElemento('det').removeAttribute('open')}}
+obtenerElemento('det').addEventListener('close',()=>{if(detFrom&&document.contains(detFrom))detFrom.focus()});
+obtenerElemento('det').onclick=ev=>{const dl=obtenerElemento('det');
+ if(ev.target===dl||ev.target.closest('#detX')){cerrarDetalle();return}
+ const crm=ev.target.closest('[data-crm]');if(crm){const v=list.find(x=>x.id===crm.dataset.crm);if(v)copiarTexto(crearNotaParaCRM(v,calcularRecomendacion({...v},false)));return}
+ const op=ev.target.closest('[data-open]');if(op){detFrom=null;cerrarDetalle();abrirVisita(op.dataset.open,op.dataset.ir)}};
 
 // ---------- Ventana de confirmación propia ----------
 let dlgCb=null,dlgFrom=null;
@@ -323,7 +410,7 @@ obtenerElemento('emp').addEventListener('input',()=>{if(obtenerElemento('emp').v
 function navegarA(p){document.body.classList.toggle('no-bar',p!=='vi');[...obtenerElemento('tabs').children].forEach(x=>x.setAttribute('aria-selected',String(x.dataset.p===p)));document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id===p));if(p==='li')mostrarVisitas()}
 obtenerElemento('tabs').onclick=ev=>{const b=ev.target.closest('button');if(b){navegarA(b.dataset.p);window.scrollTo(0,0)}};
 function actualizarEncabezado(s,r){const ag=obtenerAgenda().length;obtenerElemento('hsub').textContent=`${ag?`${ag} seguimiento${ag>1?'s':''} para hoy · `:''}${list.length} prospecto${list.length===1?'':'s'} · ${s.emp?`${s.emp}: ${r.plan.n}`:'visita nueva'}`}
-function actualizarVista(){const s=leerFormulario(),r=calcularRecomendacion(s);mostrarPlan(s,r);mostrarGuion(s,r);mostrarSeguimiento(s,r);actualizarEncabezado(s,r);
+function actualizarVista(){const s=leerFormulario(),r=calcularRecomendacion(s);mostrarPlan(s,r);mostrarComparativa(r);mostrarGuion(s,r);mostrarSeguimiento(s,r);actualizarEncabezado(s,r);
  document.querySelectorAll('#presets .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===s.giro)));
  document.querySelectorAll('#txChips .chip').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===convertirNumero(s.tx))));
  try{localStorage.setItem('adm_borrador',JSON.stringify(s))}catch(e){}}
@@ -339,8 +426,13 @@ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const[f,d]=b.dat
 obtenerElemento('ladder').onclick=ev=>{const b=ev.target.closest('.step');if(!b)return;const i=+b.dataset.i;manual=(manual===i)?null:i;actualizarVista()};
 obtenerElemento('res').addEventListener('change',()=>{if(obtenerElemento('res').value==='Creó demo'&&!obtenerElemento('fdemo').value){obtenerElemento('fdemo').value=fechaActual();soft()}});
 function guardarVisita(msg){const s=leerFormulario();if(!s.emp.trim()){navegarA('vi');mostrarError();obtenerElemento('emp').focus();return false}
- if(!s.id){s.id='v'+Date.now();visitaActual.id=s.id}s.saved=Date.now();
- const i=list.findIndex(v=>v.id===s.id);if(i>=0)list[i]=s;else list.unshift(s);
+ if(!s.id){s.id='v'+Date.now();visitaActual.id=s.id}
+ const i=list.findIndex(v=>v.id===s.id),prev=i>=0?list[i]:null,cambios=calcularCambios(prev,s);
+ // Cada guardado con cambios queda en el historial del cliente
+ s.hist=[...((prev&&prev.hist)||[])];
+ if(cambios.length){s.saved=Date.now();s.hist.push({at:s.saved,res:s.res,plan:calcularRecomendacion({...s},false).recN,c:cambios})}else s.saved=prev.saved||Date.now();
+ if(i>=0)list[i]=s;else list.unshift(s);
+ if(!cambios.length&&!msg){mostrarAviso(`Sin cambios desde el último guardado de ${s.emp}.`,'info');return true}
  if(guardarVisitas()){actualizarVista();mostrarAviso(msg||`Visita de ${s.emp} guardada.`,'ok')}return true}
 obtenerElemento('bSave').onclick=()=>{obtenerElemento('bSave').disabled=true;try{guardarVisita()}finally{setTimeout(()=>obtenerElemento('bSave').disabled=false,400)}};
 function crearVisitaNueva(){manual=null;escribirFormulario({fvis:fechaActual(),res:'Interesado',usr:1,tx:0,alm:0,nemp:0,hoy:'Excel o manual',cnt:true});obtenerElemento('geoMsg').innerHTML='';obtenerElemento('phMsg').textContent='';actualizarTodo()}
@@ -348,7 +440,6 @@ obtenerElemento('bNew').onclick=()=>{crearVisitaNueva();navegarA('vi');window.sc
 obtenerElemento('bNote').onclick=()=>{const s=leerFormulario();copiarTexto(crearNotaParaCRM(s,calcularRecomendacion(s)))};
 
 // ---------- Arranque ----------
-mostrarComparativa();
 abrirBaseDeFotos().then(()=>{let d=null;try{d=JSON.parse(localStorage.getItem('adm_borrador')||'null')}catch(e){}
  if(d){escribirFormulario(d);actualizarTodo();if(obtenerAgenda().length)navegarA('li')}
  else{crearVisitaNueva();escribirFormulario({fvis:fechaActual(),fdemo:fechaISO(sumarDias(fechaActual(),-4)),emp:'Ferretería El Progreso (ejemplo)',con:'Don Ramón',tel:'809-555-0123',giro:'Ferretería',res:'Creó demo',usr:3,tx:900,alm:1,nemp:0,hoy:'Excel o manual',dolor:'Nunca sé qué tengo en almacén hasta que me falta',cnt:true,inv:true,oc:true,fe:true,pos:true});actualizarTodo()}});
