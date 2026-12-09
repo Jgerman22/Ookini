@@ -3,8 +3,13 @@ table {
 }
 
 body {
-  background: linear-gradient(135deg, rgb(15, 23, 42), rgb(30, 64, 175));
+  background: linear-gradient(190deg, rgb(15, 23, 42), rgb(247, 191, 23));
   min-height: 100vh;
+}
+
+input:focus-visible {
+  outline: 2px solid rgb(9, 62, 236);
+  outline-offset: 2px;
 }
 
 th, td {
@@ -15,13 +20,13 @@ th, td {
 }
 
 th {
-  background: linear-gradient(to right, rgb(183, 20, 20), rgb(255, 255, 255));
+  background: linear-gradient(to right, rgb(240, 240, 240), rgb(14, 10, 10));
   color: white;
   text-align: left;
 }
 
 #background {
-  background: linear-gradient(to right, rgb(205, 40, 40), rgb(255, 255, 255));
+  background: linear-gradient(to right, rgb(206, 71, 22), rgb(255, 255, 255));
   padding: 20px;
   margin: 20px;
   border-radius: 100px;
