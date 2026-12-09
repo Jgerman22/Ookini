@@ -114,7 +114,8 @@ function obtenerDiaDePrueba(s){return s.fdemo?diferenciaEnDias(s.fdemo,fechaActu
 
 // ---------- Fotos (IndexedDB) ----------
 let idb=null;const mem={},urls={};
-function abrirBaseDeFotos(){return new Promise(res=>{try{const q=indexedDB.open('adm_asesor',1);q.onupgradeneeded=()=>q.result.createObjectStore('ph');q.onsuccess=()=>{idb=q.result;res()};q.onerror=()=>res()}catch(e){res()}})}
+// Si el navegador no responde (p. ej. al abrir el archivo desde el disco), sigue sin esperar: las fotos quedan en memoria
+function abrirBaseDeFotos(){return new Promise(res=>{setTimeout(res,3000);try{const q=indexedDB.open('adm_asesor',1);q.onblocked=()=>res();q.onupgradeneeded=()=>q.result.createObjectStore('ph');q.onsuccess=()=>{idb=q.result;res()};q.onerror=()=>res()}catch(e){res()}})}
 function guardarFoto(k,b){mem[k]=b;if(!idb)return Promise.resolve();return new Promise(r=>{try{const t=idb.transaction('ph','readwrite');t.objectStore('ph').put(b,k);t.oncomplete=r;t.onerror=r}catch(e){r()}})}
 function obtenerFoto(k){if(mem[k])return Promise.resolve(mem[k]);if(!idb)return Promise.resolve(null);return new Promise(r=>{try{const q=idb.transaction('ph').objectStore('ph').get(k);q.onsuccess=()=>{if(q.result)mem[k]=q.result;r(q.result||null)};q.onerror=()=>r(null)}catch(e){r(null)}})}
 function eliminarFoto(k){delete mem[k];if(!idb)return;try{idb.transaction('ph','readwrite').objectStore('ph').delete(k)}catch(e){}}
@@ -374,6 +375,10 @@ async function mostrarDetalle(id,from){const v=list.find(x=>x.id===id);if(!v)ret
  obtenerElemento('detActs').innerHTML=`<button type="button" class="btn" data-crm="${escaparHTML(v.id)}">${crearIcono('copy')}Copiar nota CRM</button>${v.fdemo?`<button type="button" class="btn" data-open="${escaparHTML(v.id)}" data-ir="cd">${crearIcono('calendar-event')}Seguimiento</button>`:''}<button type="button" class="btn btn-primary" data-open="${escaparHTML(v.id)}">Editar visita</button>`;
  detFrom=from;const dl=obtenerElemento('det');try{dl.showModal()}catch(e){dl.setAttribute('open','')}obtenerElemento('detB').scrollTop=0;obtenerElemento('detX').focus()}
 let detFrom=null;
+// La ventana de detalle se crea aquí si no está en el HTML, para que su ausencia no detenga el resto de la app
+if(!obtenerElemento('det')){const dl=document.createElement('dialog');dl.id='det';dl.className='dlg-det';dl.setAttribute('aria-labelledby','detT');
+ dl.innerHTML=`<div class="det-in"><div class="det-head"><h2 id="detT"></h2><button type="button" class="btn btn-sm" id="detX" aria-label="Cerrar detalle" title="Cerrar detalle">${crearIcono('x')}</button></div><div class="det-body" id="detB"></div><div class="det-foot acts" id="detActs"></div></div>`;
+ document.body.appendChild(dl)}
 function cerrarDetalle(){try{obtenerElemento('det').close()}catch(e){obtenerElemento('det').removeAttribute('open')}}
 obtenerElemento('det').addEventListener('close',()=>{if(detFrom&&document.contains(detFrom))detFrom.focus()});
 obtenerElemento('det').onclick=ev=>{const dl=obtenerElemento('det');
@@ -440,7 +445,9 @@ obtenerElemento('bNew').onclick=()=>{crearVisitaNueva();navegarA('vi');window.sc
 obtenerElemento('bNote').onclick=()=>{const s=leerFormulario();copiarTexto(crearNotaParaCRM(s,calcularRecomendacion(s)))};
 
 // ---------- Arranque ----------
-abrirBaseDeFotos().then(()=>{let d=null;try{d=JSON.parse(localStorage.getItem('adm_borrador')||'null')}catch(e){}
+// La app se pinta de inmediato; la base de fotos se conecta cuando responda
+(()=>{let d=null;try{d=JSON.parse(localStorage.getItem('adm_borrador')||'null')}catch(e){}
  if(d){escribirFormulario(d);actualizarTodo();if(obtenerAgenda().length)navegarA('li')}
- else{crearVisitaNueva();escribirFormulario({fvis:fechaActual(),fdemo:fechaISO(sumarDias(fechaActual(),-4)),emp:'Ferretería El Progreso (ejemplo)',con:'Don Ramón',tel:'809-555-0123',giro:'Ferretería',res:'Creó demo',usr:3,tx:900,alm:1,nemp:0,hoy:'Excel o manual',dolor:'Nunca sé qué tengo en almacén hasta que me falta',cnt:true,inv:true,oc:true,fe:true,pos:true});actualizarTodo()}});
+ else{crearVisitaNueva();escribirFormulario({fvis:fechaActual(),fdemo:fechaISO(sumarDias(fechaActual(),-4)),emp:'Ferretería El Progreso (ejemplo)',con:'Don Ramón',tel:'809-555-0123',giro:'Ferretería',res:'Creó demo',usr:3,tx:900,alm:1,nemp:0,hoy:'Excel o manual',dolor:'Nunca sé qué tengo en almacén hasta que me falta',cnt:true,inv:true,oc:true,fe:true,pos:true});actualizarTodo()}})();
+abrirBaseDeFotos().then(()=>{mostrarFotos();if(obtenerElemento('li').classList.contains('on'))mostrarVisitas()});
 }
