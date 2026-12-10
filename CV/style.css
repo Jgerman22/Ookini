@@ -1,4 +1,21 @@
 /* ===========================================
+   0. VARIABLES DE COLOR (tema: Degradado sutil)
+   Para cambiar de tema, cambia solo estos valores.
+   =========================================== */
+:root {
+  --color-fondo: linear-gradient(135deg, #0f172a, #1e3a5f);
+  --color-header: rgba(15, 23, 42, 0.6);
+  --color-superficie: rgba(255, 255, 255, 0.07);
+  --color-superficie-2: rgba(255, 255, 255, 0.15);
+  --color-borde: rgba(255, 255, 255, 0.14);
+  --color-titulo: #ffffff;
+  --color-texto: #dbeafe;
+  --color-texto-suave: #93a8c6;
+  --color-acento: #7dd3fc;
+  --color-texto-sobre-acento: #0f172a;
+}
+
+/* ===========================================
    1. RESET BÁSICO
    =========================================== */
 * {
@@ -11,9 +28,9 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   font-size: 16px;
   line-height: 1.6;
-  color: #ffffff;
-  background-color: #f0f0f0;
-  background: linear-gradient(to right, #000000, #ffffff);
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  background-attachment: fixed;
 }
 
 /* ===========================================
@@ -26,7 +43,7 @@ h4 {
   font-weight: bold;
   line-height: 1.2;
   margin-bottom: 16px;
-  color: #000000;
+  color: var(--color-titulo);
 }
 
 h1 {
@@ -54,24 +71,24 @@ p {
 
 strong {
   font-weight: bold;
-  color: #000000;
+  color: var(--color-titulo);
 }
 
 /* ===========================================
      3. ENLACES
      =========================================== */
 a {
-  color: #ffffff;
+  color: var(--color-acento);
   text-decoration: none;
 }
 
 a:hover {
-  color: #ffffff;
+  color: var(--color-acento);
   text-decoration: underline;
 }
 
 a:active {
-  color: #f3f7f3;
+  color: var(--color-titulo);
 }
 
 
@@ -87,17 +104,10 @@ ul {
      5. HEADER
      =========================================== */
 .header {
-  background: linear-gradient(to right, #000000, #ffffff);
-  border-bottom: 1px solid #e0e0e0;
+  background: var(--color-header);
+  border-bottom: 1px solid var(--color-borde);
   padding: 24px 0;
 }
-
-.nav__link.nav__link--active {
-  color: #a11919;
-  font-weight: bold;
-  transition-timing-function: initial;
-}
-
 
 .header__container {
   max-width: 1200px;
@@ -111,12 +121,12 @@ ul {
 }
 
 .header__name {
-  color: #1a1a1a;
+  color: var(--color-titulo);
   margin-bottom: 8px;
 }
 
 .header__tagline {
-  color: #000000;
+  color: var(--color-texto);
   font-size: 14px;
 }
 
@@ -139,17 +149,17 @@ ul {
 .nav__link {
   padding: 8px 12px;
   display: inline-block;
-  color: #000000;
+  color: var(--color-texto);
   font-weight: 600;
 }
 
 .nav__link:hover {
-  color: #000000;
+  color: var(--color-acento);
   text-decoration: none;
 }
 
 .nav__link--active {
-  color: #08090e;
+  color: var(--color-acento);
   font-weight: bold;
 }
 
@@ -169,7 +179,6 @@ ul {
 .hero {
   padding: 64px 0;
   text-align: center;
-  background: linear-gradient(to right, #000000, #ffffff);
   margin-bottom: 48px;
 }
 
@@ -181,13 +190,13 @@ ul {
 
 .hero__title {
   font-size: 48px;
-  color: #1a1a1a;
+  color: var(--color-titulo);
   margin-bottom: 16px;
 }
 
 .hero__subtitle {
   font-size: 24px;
-  color: #f7f3f3;
+  color: var(--color-texto);
   margin-bottom: 24px;
   font-weight: 600;
 }
@@ -195,7 +204,7 @@ ul {
 .hero__description {
   font-size: 18px;
   font-weight: 500;
-  color: #000000;
+  color: var(--color-texto);
   margin-bottom: 32px;
   max-width: 600px;
   margin-left: auto;
@@ -220,14 +229,14 @@ ul {
   display: block;
   font-size: 32px;
   font-weight: bold;
-  color: #e9ecf0;
+  color: var(--color-acento);
   margin-bottom: 8px;
 }
 
 .stat__label {
   font-weight: 500;
   font-size: 14px;
-  color: #ffffff;
+  color: var(--color-texto);
 }
 
 /* ===========================================
@@ -241,30 +250,32 @@ ul {
   font-weight: 600;
   text-align: center;
   border: 2px solid transparent;
+  border-radius: 6px;
   cursor: pointer;
   text-decoration: none;
 }
 
 .button--primary {
-  background: linear-gradient(to right, #000000, #ffffff);
-  color: #000000;
-  border-color: #020bab;
+  background: var(--color-acento);
+  color: var(--color-texto-sobre-acento);
+  border-color: var(--color-acento);
 }
 
 .button--primary:hover {
-  background: linear-gradient(to right, #ffffff, #000000);
-  border-color: #fefefe;
+  color: var(--color-texto-sobre-acento);
+  filter: brightness(1.1);
   text-decoration: none;
 }
 
 .button--secondary {
-  background: linear-gradient(to right, #ffffff, #000000);
-  color: #000000;
-  border-color: #0c00ac;
+  background: transparent;
+  color: var(--color-titulo);
+  border-color: var(--color-borde);
 }
 
 .button--secondary:hover {
-  background-color: #f0f4ff;
+  color: var(--color-titulo);
+  background: var(--color-superficie);
   text-decoration: none;
 }
 
@@ -287,19 +298,19 @@ ul {
 
 .about__title {
   text-align: center;
-  color: #1a1a1a;
+  color: var(--color-titulo);
   margin-bottom: 32px;
 }
 
 .about__intro {
   font-size: 20px;
   text-align: center;
-  color: #333333;
+  color: var(--color-texto);
   margin-bottom: 24px;
 }
 
 .about__text {
-  color: #000000;
+  color: var(--color-texto);
   margin-bottom: 32px;
 }
 
@@ -307,22 +318,22 @@ ul {
      11. QUOTE
      =========================================== */
 .quote {
-  background: linear-gradient(to right, #ffffff, #000000);
+  background: var(--color-superficie);
   padding: 24px;
   margin: 32px 0;
-  border-left: 4px solid #000000;
+  border-left: 4px solid var(--color-acento);
 }
 
 .quote__text {
   font-size: 18px;
   font-weight: 600;
   font-style: italic;
-  color: #000000;
+  color: var(--color-titulo);
   margin-bottom: 16px;
 }
 
 .quote__author {
-  color: #666666;
+  color: var(--color-texto-suave);
   font-size: 14px;
   display: block;
   text-align: right;
@@ -347,13 +358,13 @@ ul {
 .values__item {
   padding: 16px;
   margin-bottom: 16px;
-  background-color:linear-gradient(to right, #000000, #ffffff);
-  border: 1px solid #e0e0e0;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
 }
 
 .values__item:hover {
-  background-color: linear-gradient(to right, #000000, #ffffff);
-  border-color: #ebd725;
+  border-color: var(--color-acento);
 }
 
 .values__icon {
@@ -366,7 +377,7 @@ ul {
 }
 
 .values__item span {
-  color: #000000;
+  color: var(--color-texto);
 }
 
 /* ===========================================
@@ -374,7 +385,6 @@ ul {
      =========================================== */
 .projects {
   padding: 64px 0;
-  background: linear-gradient(to right, #fefefe, #000000);
 }
 
 .projects__container {
@@ -389,7 +399,7 @@ ul {
 
 .projects__description {
   text-align: center;
-  color: #ffffff;
+  color: var(--color-texto);
   margin-bottom: 48px;
   max-width: 600px;
   margin-left: auto;
@@ -404,24 +414,25 @@ ul {
      14. PROJECT CARD
      =========================================== */
 .project {
-  background-color:transparent(to right, #ffffff, #000000);
+  background: var(--color-superficie);
   padding: 32px;
   margin-bottom: 32px;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
 }
 
 .project:hover {
-  border-color: #2563eb;
+  border-color: var(--color-acento);
 }
 
 .project--featured {
-  border: 2px solid #2563eb;
+  border: 2px solid var(--color-acento);
   position: relative;
 }
 
 .project__badge {
-  background-color: #2563eb;
-  color: #ffffff;
+  background-color: var(--color-acento);
+  color: var(--color-texto-sobre-acento);
   padding: 4px 12px;
   font-size: 12px;
   font-weight: bold;
@@ -431,18 +442,18 @@ ul {
 }
 
 .project__title {
-  color: #1a1a1a;
+  color: var(--color-titulo);
   margin-bottom: 16px;
 }
 
 .project__description {
-  color: #ffffff;
+  color: var(--color-texto);
   margin-bottom: 24px;
 }
 
 .project__subtitle {
   font-size: 16px;
-  color: #d2cccc;
+  color: var(--color-texto);
   margin-top: 24px;
   margin-bottom: 12px;
 }
@@ -454,7 +465,7 @@ ul {
 }
 
 .project__learnings li {
-  color: #ffffff;
+  color: var(--color-texto);
   margin-bottom: 8px;
 }
 
@@ -464,10 +475,11 @@ ul {
 
 .tag {
   display: inline-block;
-  background: linear-gradient(to right, #000000, #ffffff);
-  color: #ffffff;
+  background-color: var(--color-superficie-2);
+  color: var(--color-titulo);
   padding: 4px 12px;
   margin-right: 8px;
+  border-radius: 4px;
   font-size: 14px;
   font-weight: 600;
 }
@@ -501,7 +513,7 @@ ul {
 
 .skills__subtitle {
   text-align: center;
-  color: #666666;
+  color: var(--color-texto);
   margin-bottom: 32px;
 }
 
@@ -515,18 +527,20 @@ ul {
 
 .skill__name {
   margin-bottom: 8px;
-  color: #1a1a1a;
+  color: var(--color-titulo);
 }
 
 .skill__bar {
-  background-color: #dcd7c3;
+  background-color: var(--color-superficie-2);
   height: 24px;
   position: relative;
   margin-bottom: 8px;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 .skill__progress {
-  background-color: #000000;
+  background-color: var(--color-acento);
   height: 100%;
   position: absolute;
   top: 0;
@@ -546,21 +560,25 @@ ul {
 }
 
 .skill__percentage {
-  color: #666666;
+  color: var(--color-texto);
   font-size: 14px;
 }
 
 /* ===========================================
      16. LEARNING
-     =========================================== */
+   =========================================== */
 .learning {
-  background-color: #f8f9fa;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
   padding: 24px;
 }
 
 .learning__title {
+  font-size: 20px;
+  font-weight: bold;
   margin-bottom: 16px;
-  color: #fbf5f5;
+  color: var(--color-titulo);
 }
 
 .learning__list {
@@ -569,7 +587,7 @@ ul {
 }
 
 .learning__item {
-  color: #666666;
+  color: var(--color-texto);
   margin-bottom: 8px;
 }
 
@@ -578,7 +596,6 @@ ul {
      =========================================== */
 .contact {
   padding: 64px 0;
-  background-color: linear-gradient(to right, #000000, #ffffff);
 }
 
 .contact__container {
@@ -592,7 +609,8 @@ ul {
 }
 
 .contact__description {
-  color: #666666;
+  color: var(--color-texto);
+  font-size: 18px;
   margin-bottom: 48px;
   max-width: 600px;
   margin-left: auto;
@@ -612,11 +630,11 @@ ul {
 .contact__method-title {
   font-size: 18px;
   margin-bottom: 8px;
-  color: #1a1a1a;
+  color: var(--color-titulo);
 }
 
 .contact__link {
-  color: #2563eb;
+  color: var(--color-acento);
   font-weight: 600;
 }
 
@@ -624,8 +642,8 @@ ul {
      18. FOOTER
      =========================================== */
 .footer {
-  background-color: linear-gradient(to right, #000000, #ffffff);
-  color: #ffffff;
+  border-top: 1px solid var(--color-borde);
+  color: var(--color-texto);
   padding: 48px 0;
   text-align: center;
 }
@@ -641,22 +659,22 @@ ul {
 }
 
 .footer__link {
-  color: #ffffff;
+  color: var(--color-texto);
   margin: 0 16px;
   display: inline-block;
 }
 
 .footer__link:hover {
-  color: #00224a;
+  color: var(--color-acento);
   text-decoration: none;
 }
 
 .footer__copyright {
-  color: #9ca3af;
+  color: var(--color-texto-suave);
   margin-bottom: 8px;
 }
 
 .footer__credits {
-  color: #9ca3af;
+  color: var(--color-texto-suave);
   font-size: 14px;
 }
