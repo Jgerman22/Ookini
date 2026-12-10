@@ -1,0 +1,82 @@
+.contenedor,
+.contenedor-padre,
+.contenedor-scroll,
+.contenedor-zindex {
+  border: 2px solid black;
+  margin: 20px 0;
+  padding: 10px;
+}
+
+.caja,
+.hijo-absolute,
+.boton-fixed,
+.elemento-sticky,
+.capa {
+  border: 1px solid red;
+  padding: 10px;
+}
+
+.caja-relative {
+  position: relative;
+  top: 20px;
+  left: 30px;
+}
+
+.contenedor-padre {
+  position: relative;
+  height: 100px;
+}
+
+.hijo-absolute {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.boton-fixed {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+}
+
+.contenedor-scroll {
+  height: 200px;
+  overflow-y: auto;
+}
+.elemento-sticky {
+  position: sticky;
+  top: 0;
+}
+
+
+.contenedor-zindex {
+  position: relative;
+  height: 150px;
+}
+
+.capa {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+}
+
+.capa-1 {
+  top: 20px;
+  left: 20px;
+  background-color: blue;
+  
+}
+
+.capa-2 {
+  top: 40px;
+  left: 40px;
+  background-color: red;
+ 
+}
+
+.capa-3 {
+  top: 60px;
+  left: 60px;
+  background-color: green;
+ 
+}

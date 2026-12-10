@@ -1,67 +1,662 @@
-table {
-  padding: 10px 24px;
+/* ===========================================
+   1. RESET BÁSICO
+   =========================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  background: linear-gradient(190deg, rgb(15, 23, 42), rgb(247, 191, 23));
-  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #ffffff;
+  background-color: #f0f0f0;
+  background: linear-gradient(to right, #000000, #ffffff);
 }
 
-input:focus-visible {
-  outline: 2px solid rgb(9, 62, 236);
-  outline-offset: 2px;
+/* ===========================================
+     2. TIPOGRAFÍA GENERAL
+     =========================================== */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: bold;
+  line-height: 1.2;
+  margin-bottom: 16px;
+  color: #000000;
 }
 
-th, td {
-  color: rgb(247, 247, 247);
-  border: 2px outset #f3f3f3 ; 
-  text-align: left;
-  padding: 15px;
+h1 {
+  font-size: 32px;
 }
 
-th {
-  background: linear-gradient(to right, rgb(240, 240, 240), rgb(14, 10, 10));
-  color: white;
-  text-align: left;
+h2 {
+  font-size: 28px;
+  margin-top: 48px;
 }
 
-#background {
-  background: linear-gradient(to right, rgb(206, 71, 22), rgb(255, 255, 255));
-  padding: 20px;
-  margin: 20px;
-  border-radius: 100px;
+h3 {
+  font-size: 24px;
+  margin-top: 32px;
 }
-/* 1. Lo común a todos los botones, en estado normal */
-button {
-  padding: 10px 20px;
-  border: none;
-  border-radius: 5px;
-  font: inherit;
+
+h4 {
+  font-size: 18px;
+  margin-top: 24px;
+}
+
+p {
+  margin-bottom: 16px;
+}
+
+strong {
+  font-weight: bold;
+  color: #000000;
+}
+
+/* ===========================================
+     3. ENLACES
+     =========================================== */
+a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+a:active {
+  color: #f3f7f3;
+}
+
+
+
+/* ===========================================
+     4. LISTAS
+     =========================================== */
+ul {
+  list-style: none;
+}
+
+/* ===========================================
+     5. HEADER
+     =========================================== */
+.header {
+  background: linear-gradient(to right, #000000, #ffffff);
+  border-bottom: 1px solid #e0e0e0;
+  padding: 24px 0;
+}
+
+.nav__link.nav__link--active {
+  color: #a11919;
+  font-weight: bold;
+  transition-timing-function: initial;
+}
+
+
+.header__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.header__brand {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.header__name {
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.header__tagline {
+  color: #000000;
+  font-size: 14px;
+}
+
+/* ===========================================
+     6. NAVEGACIÓN
+     =========================================== */
+.nav {
+  text-align: center;
+}
+
+.nav__list {
+  display: inline-block;
+}
+
+.nav__item {
+  display: inline-block;
+  margin: 0 16px;
+}
+
+.nav__link {
+  padding: 8px 12px;
+  display: inline-block;
+  color: #000000;
+  font-weight: 600;
+}
+
+.nav__link:hover {
+  color: #000000;
+  text-decoration: none;
+}
+
+.nav__link--active {
+  color: #08090e;
+  font-weight: bold;
+}
+
+
+/* ===========================================
+     7. MAIN CONTENT
+     =========================================== */
+.main {
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 0 20px;
+}
+
+/* ===========================================
+     8. HERO SECTION
+     =========================================== */
+.hero {
+  padding: 64px 0;
+  text-align: center;
+  background: linear-gradient(to right, #000000, #ffffff);
+  margin-bottom: 48px;
+}
+
+.hero__container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.hero__title {
+  font-size: 48px;
+  color: #1a1a1a;
+  margin-bottom: 16px;
+}
+
+.hero__subtitle {
+  font-size: 24px;
+  color: #f7f3f3;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.hero__description {
+  font-size: 18px;
+  font-weight: 500;
+  color: #000000;
+  margin-bottom: 32px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero__actions {
+  margin-bottom: 48px;
+}
+
+.hero__stats {
+  text-align: center;
+}
+
+.stat {
+  display: inline-block;
+  margin: 0 32px;
+  text-align: center;
+}
+
+.stat__number {
+  display: block;
+  font-size: 32px;
+  font-weight: bold;
+  color: #e9ecf0;
+  margin-bottom: 8px;
+}
+
+.stat__label {
+  font-weight: 500;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+/* ===========================================
+     9. BOTONES
+     =========================================== */
+.button {
+  display: inline-block;
+  padding: 12px 24px;
+  margin: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  border: 2px solid transparent;
   cursor: pointer;
-  transition: background-color 0.2s;
+  text-decoration: none;
 }
 
-/* 2. El color propio de cada uno, en estado normal */
-button[type="submit"] {
-  background-color: rgb(37, 99, 235);   /* azul: acción principal */
-  color: white;
-}
-button[type="button"] {
-  background-color: rgb(229, 231, 235); /* gris: acción secundaria */
-  color: rgb(17, 17, 17);
-}
-button[type="reset"] {
-  background-color: rgb(220, 38, 38);  /* rojo: acción peligrosa */
-  color: white;
+.button--primary {
+  background: linear-gradient(to right, #000000, #ffffff);
+  color: #000000;
+  border-color: #020bab;
 }
 
-/* 3. En hover, SOLO lo que cambia */
-button[type="submit"]:hover { background-color: rgb(29, 78, 216); }
-button[type="button"]:hover { background-color: rgb(209, 213, 219); }
-button[type="reset"]:hover  { background-color: rgb(185, 28, 28); }
+.button--primary:hover {
+  background: linear-gradient(to right, #ffffff, #000000);
+  border-color: #fefefe;
+  text-decoration: none;
+}
 
-/* 4. Foco visible para quien usa teclado */
-button:focus-visible {
-  outline: 3px solid rgb(147, 197, 253);
-  outline-offset: 2px;
+.button--secondary {
+  background: linear-gradient(to right, #ffffff, #000000);
+  color: #000000;
+  border-color: #0c00ac;
+}
+
+.button--secondary:hover {
+  background-color: #f0f4ff;
+  text-decoration: none;
+}
+
+.button--large {
+  padding: 16px 32px;
+  font-size: 18px;
+}
+
+/* ===========================================
+     10. ABOUT SECTION
+     =========================================== */
+.about {
+  padding: 48px 0;
+}
+
+.about__container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.about__title {
+  text-align: center;
+  color: #1a1a1a;
+  margin-bottom: 32px;
+}
+
+.about__intro {
+  font-size: 20px;
+  text-align: center;
+  color: #333333;
+  margin-bottom: 24px;
+}
+
+.about__text {
+  color: #000000;
+  margin-bottom: 32px;
+}
+
+/* ===========================================
+     11. QUOTE
+     =========================================== */
+.quote {
+  background: linear-gradient(to right, #ffffff, #000000);
+  padding: 24px;
+  margin: 32px 0;
+  border-left: 4px solid #000000;
+}
+
+.quote__text {
+  font-size: 18px;
+  font-weight: 600;
+  font-style: italic;
+  color: #000000;
+  margin-bottom: 16px;
+}
+
+.quote__author {
+  color: #666666;
+  font-size: 14px;
+  display: block;
+  text-align: right;
+}
+
+/* ===========================================
+     12. VALUES
+     =========================================== */
+.values {
+  margin-top: 48px;
+}
+
+.values__title {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.values__list {
+  padding: 0;
+}
+
+.values__item {
+  padding: 16px;
+  margin-bottom: 16px;
+  background-color:linear-gradient(to right, #000000, #ffffff);
+  border: 1px solid #e0e0e0;
+}
+
+.values__item:hover {
+  background-color: linear-gradient(to right, #000000, #ffffff);
+  border-color: #ebd725;
+}
+
+.values__icon {
+  font-size: 24px;
+  margin-right: 12px;
+}
+
+.values__item strong {
+  margin-right: 8px;
+}
+
+.values__item span {
+  color: #000000;
+}
+
+/* ===========================================
+     13. PROJECTS SECTION
+     =========================================== */
+.projects {
+  padding: 64px 0;
+  background: linear-gradient(to right, #fefefe, #000000);
+}
+
+.projects__container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.projects__title {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.projects__description {
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 48px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.projects__grid {
+  padding: 0 20px;
+}
+
+/* ===========================================
+     14. PROJECT CARD
+     =========================================== */
+.project {
+  background-color:transparent(to right, #ffffff, #000000);
+  padding: 32px;
+  margin-bottom: 32px;
+  border: 1px solid #e0e0e0;
+}
+
+.project:hover {
+  border-color: #2563eb;
+}
+
+.project--featured {
+  border: 2px solid #2563eb;
+  position: relative;
+}
+
+.project__badge {
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.project__title {
+  color: #1a1a1a;
+  margin-bottom: 16px;
+}
+
+.project__description {
+  color: #ffffff;
+  margin-bottom: 24px;
+}
+
+.project__subtitle {
+  font-size: 16px;
+  color: #d2cccc;
+  margin-top: 24px;
+  margin-bottom: 12px;
+}
+
+.project__learnings {
+  list-style: disc;
+  padding-left: 24px;
+  margin-bottom: 24px;
+}
+
+.project__learnings li {
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.project__technologies {
+  margin-bottom: 24px;
+}
+
+.tag {
+  display: inline-block;
+  background: linear-gradient(to right, #000000, #ffffff);
+  color: #ffffff;
+  padding: 4px 12px;
+  margin-right: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.project__links {
+  text-align: left;
+}
+
+.project__link {
+  display: inline-block;
+  margin-right: 16px;
+  font-weight: 600;
+}
+
+/* ===========================================
+     15. SKILLS SECTION
+     =========================================== */
+.skills {
+  padding: 64px 0;
+}
+
+.skills__container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.skills__title {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.skills__subtitle {
+  text-align: center;
+  color: #666666;
+  margin-bottom: 32px;
+}
+
+.skills__list {
+  margin-bottom: 48px;
+}
+
+.skill {
+  margin-bottom: 32px;
+}
+
+.skill__name {
+  margin-bottom: 8px;
+  color: #1a1a1a;
+}
+
+.skill__bar {
+  background-color: #dcd7c3;
+  height: 24px;
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.skill__progress {
+  background-color: #000000;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.skill__progress--html {
+  width: 75%;
+}
+
+.skill__progress--css {
+  width: 60%;
+}
+
+.skill__progress--js {
+  width: 20%;
+}
+
+.skill__percentage {
+  color: #666666;
+  font-size: 14px;
+}
+
+/* ===========================================
+     16. LEARNING
+     =========================================== */
+.learning {
+  background-color: #f8f9fa;
+  padding: 24px;
+}
+
+.learning__title {
+  margin-bottom: 16px;
+  color: #fbf5f5;
+}
+
+.learning__list {
+  list-style: disc;
+  padding-left: 24px;
+}
+
+.learning__item {
+  color: #666666;
+  margin-bottom: 8px;
+}
+
+/* ===========================================
+     17. CONTACT SECTION
+     =========================================== */
+.contact {
+  padding: 64px 0;
+  background-color: linear-gradient(to right, #000000, #ffffff);
+}
+
+.contact__container {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact__title {
+  margin-bottom: 16px;
+}
+
+.contact__description {
+  color: #666666;
+  margin-bottom: 48px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact__methods {
+  margin-bottom: 48px;
+}
+
+.contact__method {
+  display: inline-block;
+  margin: 0 32px 32px;
+  text-align: center;
+}
+
+.contact__method-title {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #1a1a1a;
+}
+
+.contact__link {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* ===========================================
+     18. FOOTER
+     =========================================== */
+.footer {
+  background-color: linear-gradient(to right, #000000, #ffffff);
+  color: #ffffff;
+  padding: 48px 0;
+  text-align: center;
+}
+
+.footer__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.footer__nav {
+  margin-bottom: 24px;
+}
+
+.footer__link {
+  color: #ffffff;
+  margin: 0 16px;
+  display: inline-block;
+}
+
+.footer__link:hover {
+  color: #00224a;
+  text-decoration: none;
+}
+
+.footer__copyright {
+  color: #9ca3af;
+  margin-bottom: 8px;
+}
+
+.footer__credits {
+  color: #9ca3af;
+  font-size: 14px;
 }
